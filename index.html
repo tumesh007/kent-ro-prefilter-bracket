@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Kent 10" (3/8" Port) RO Pre-Filter Bracket — Parametric 3D CAD Generator (v2.3)</title>
+<title>Kent 10" (3/8" Port) RO Pre-Filter Bracket — Parametric 3D CAD Generator (v2.4)</title>
 <style>
   :root {
     --bg: #0b1120;
@@ -55,25 +55,19 @@
   .action-btn.full { grid-column: 1 / -1; background: #16a34a; }
   .action-btn.full:hover { background: #15803d; }
   .note { font-size: 11px; color: var(--muted); line-height: 1.42; margin-top: 6px; }
-  .sidebar-footer { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
-  .footer-btn { display: flex; align-items: center; justify-content: center; gap: 7px; background: rgba(30, 41, 59, 0.72); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 7px 10px; font-size: 11.5px; font-weight: 600; text-decoration: none; transition: border-color 0.15s, background 0.15s, color 0.15s; }
-  .footer-btn:hover { background: var(--card); border-color: var(--accent); color: var(--accent); }
-  .footer-links { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-  .footer-dl { display: block; text-align: center; background: rgba(15, 23, 42, 0.65); color: var(--muted); border: 1px solid var(--border); border-radius: 5px; padding: 5px 7px; font-size: 11px; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: border-color 0.15s, color 0.15s; }
-  .footer-dl:hover { border-color: var(--accent); color: var(--text); }
-  @media (min-width: 901px) and (max-width: 1200px) {
-    #hud-top { max-width: calc(100% - 315px); }
-  }
+  .ctrl-check { display: flex; align-items: center; gap: 7px; font-size: 11.5px; color: #cbd5e1; cursor: pointer; margin-top: 4px; }
+  .ctrl-check input { accent-color: var(--accent); cursor: pointer; }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 8px; border-top: 1px solid var(--border); margin-top: auto; }
+  .footer-link { flex: 1 1 auto; text-align: center; text-decoration: none; font-size: 11px; font-weight: 600; color: var(--accent); background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; }
+  .footer-link:hover { background: #334155; border-color: var(--accent); color: #fff; }
   @media (max-width: 900px) {
     body { flex-direction: column; height: auto; overflow: auto; }
-    #viewport-wrap { height: 62vh; min-height: 440px; }
+    #viewport-wrap { height: 58vh; min-height: 380px; }
     #sidebar { width: 100%; border-left: none; border-top: 1px solid var(--border); }
   }
-  @media (max-width: 760px) {
-    #mode-pill { top: 8px; left: 8px; right: 8px; justify-content: center; }
-    #hud-top { top: 52px; left: 8px; right: 8px; max-width: none; padding: 8px 10px; }
-    #hud-bottom { bottom: 8px; left: 8px; right: 8px; gap: 4px; }
-    .view-btn { padding: 5px 8px; font-size: 11px; }
+  @media (max-width: 640px) {
+    #hud-top { top: 48px; max-width: calc(100% - 24px); padding: 8px 10px; font-size: 11px; }
+    #hud-top h1 { font-size: 12.5px; }
   }
 </style>
 </head>
@@ -81,13 +75,13 @@
 <div id="viewport-wrap">
   <canvas id="canvas"></canvas>
   <div id="hud-top">
-    <h1>Kent 10" (3/8" Port) RO Bracket — v2.3 Verified Solid</h1>
+    <h1>Kent 10" (3/8" Port) RO Bracket — v2.4 Calibrated</h1>
     <div id="dims-line">Initializing parametric geometry...</div>
     <div id="badges"></div>
   </div>
   <div id="mode-pill">
-    <button class="pill-btn active" id="mode-full" onclick="setMode('full')">Full Bracket v2.3</button>
-    <button class="pill-btn" id="mode-test" onclick="setMode('test')">10-Min Fit-Test Ring</button>
+    <button class="pill-btn active" id="mode-full" onclick="setMode('full')">Full Bracket v2.4</button>
+    <button class="pill-btn" id="mode-test" onclick="setMode('test')">12-Min Fit Gauge</button>
   </div>
   <div id="hud-bottom">
     <button class="view-btn" onclick="setCam(0.58, -0.58)">Iso Front</button>
@@ -105,10 +99,10 @@
   <div class="section">
     <h2>1. Calibrated Kent Bowl Dimensions (mm)</h2>
     <div class="ctrl"><label>Bowl Collar OD (measured 114.6) <span id="v-collar">114.6</span></label><input id="collar" type="range" min="108" max="124" step="0.2" value="114.6"></div>
-    <div class="ctrl"><label>Bowl Body OD (derived 98.6) <span id="v-body">98.6</span></label><input id="body" type="range" min="92" max="108" step="0.2" value="98.6"></div>
+    <div class="ctrl"><label>Bowl Body OD (measured 92.0) <span id="v-body">92.0</span></label><input id="body" type="range" min="86" max="106" step="0.2" value="92.0"></div>
     <div class="ctrl"><label>PETG Fit Clearance <span id="v-clear">1.4</span></label><input id="clear" type="range" min="0.8" max="2.4" step="0.1" value="1.4"></div>
     <div class="ctrl"><label>Slot Width (5.6 rib + play) <span id="v-nw">7.0</span></label><input id="nw" type="range" min="5.8" max="14.0" step="0.2" value="7.0"></div>
-    <div class="ctrl"><label>Slot Radial Depth (clears 8.0) <span id="v-nd">8.2</span></label><input id="nd" type="range" min="3.0" max="11.0" step="0.2" value="8.2"></div>
+    <div class="ctrl"><label>Slot Radial Depth (clears 7–8) <span id="v-nd">8.5</span></label><input id="nd" type="range" min="3.0" max="11.0" step="0.1" value="8.5"></div>
     <div class="ctrl"><label>Bowl Slide Preview Offset <span id="v-slide">0.0</span></label><input id="slide" type="range" min="-80" max="80" step="1" value="0"></div>
   </div>
 
@@ -136,10 +130,22 @@
         <option value="slotted">Horizontal Slotted (Washer — Max Z-Strength)</option>
       </select>
     </div>
-    <div class="ctrl"><label>Screw Spacing Nominal <span id="v-sp">39.0</span></label><input id="sp" type="range" min="30" max="90" step="0.5" value="39.0"></div>
-    <div class="ctrl"><label>Keyhole X-Play (±1.5 = 37.5–40.5) <span id="v-xp">3.0</span></label><input id="xp" type="range" min="0" max="6.0" step="0.5" value="3.0"></div>
-    <div class="ctrl"><label>Screw Head Dia (verify!) <span id="v-shd">10.7</span></label><input id="shd" type="range" min="7.0" max="14.0" step="0.1" value="10.7"></div>
-    <div class="ctrl"><label>Screw Shank Dia (verify!) <span id="v-ssd">4.8</span></label><input id="ssd" type="range" min="3.5" max="7.0" step="0.1" value="4.8"></div>
+    <div class="ctrl"><label>Screw Spacing (measured 38.0) <span id="v-sp">38.0</span></label><input id="sp" type="range" min="30" max="90" step="0.5" value="38.0"></div>
+    <div class="ctrl"><label>Keyhole X-Play (safe 0.6mm!) <span id="v-xp">0.6</span></label><input id="xp" type="range" min="0" max="4.0" step="0.2" value="0.6"></div>
+    <div class="ctrl"><label>Keyhole Entry Dia (8.0 head +1.2) <span id="v-shd">9.2</span></label><input id="shd" type="range" min="7.0" max="14.0" step="0.1" value="9.2"></div>
+    <div class="ctrl"><label>Screw Shank Slot (4.5mm) <span id="v-ssd">4.5</span></label><input id="ssd" type="range" min="3.5" max="7.0" step="0.1" value="4.5"></div>
+  </div>
+
+  <div class="section" id="test-opts" style="display:none;">
+    <h2>Fast Fit-Test Gauge Options</h2>
+    <div class="ctrl">
+      <label>Gauge Profile</label>
+      <select id="tmode">
+        <option value="wafer_12min" selected>Wafer 12-Min (4.0 mm flat + 5 mm wall)</option>
+        <option value="funnel_20min">Funnel 20-Min (15.8 mm slim 45° chamfer)</option>
+      </select>
+    </div>
+    <label class="ctrl-check"><input id="inc-sg" type="checkbox" checked> Include Nested 38 mm Screw Gauge (62×26×3.6 mm)</label>
   </div>
 
   <div class="section">
@@ -150,26 +156,21 @@
       <button class="action-btn sec" onclick="copySCAD()">Copy .SCAD</button>
     </div>
     <p class="note">
-      <b>Recommended:</b> Download the complete <b>.SCAD</b> and press <b>F6 → Export STL</b> in OpenSCAD for exact CSG boolean teardrop keyholes &amp; zero-support 45° chamfers. Print in <b>PETG</b> (5 walls, 40% gyroid, 245–255°C, 0 supports, upside-down).
+      <b>Recommended:</b> Download the complete <b>.SCAD</b> and press <b>F6 → Export STL</b> in OpenSCAD for exact CSG boolean teardrop keyholes &amp; zero-support 45° chamfers. Print in <b>PETG</b> (6 walls, 40% gyroid, 250–255°C, 0 supports, upside-down).
     </p>
   </div>
 
-  <div class="sidebar-footer">
-    <a class="footer-btn" href="https://github.com/tumesh007/kent-ro-prefilter-bracket" target="_blank" rel="noopener noreferrer">
-      <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-      View Repo &amp; .SCAD Presets
-    </a>
-    <div class="footer-links">
-      <a class="footer-dl" href="./kent_ro_bracket.scad" download="kent_ro_bracket.scad">↓ kent_ro_bracket.scad</a>
-      <a class="footer-dl" href="./kent_ro_bracket.json" download="kent_ro_bracket.json">↓ kent_ro_bracket.json</a>
-    </div>
+  <div class="footer-links">
+    <a class="footer-link" href="https://github.com/tumesh007/kent-ro-prefilter-bracket" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+    <a class="footer-link" href="./kent_ro_bracket.scad" download>kent_ro_bracket.scad</a>
+    <a class="footer-link" href="./kent_ro_bracket.json" download>kent_ro_bracket.json</a>
   </div>
 </div>
 
 <script>
 const canvas = document.getElementById('canvas');
 const ctx = canvas.getContext('2d');
-let yaw = -0.58, pitch = 0.58, zoom = 2.55, dragging = false, lx = 0, ly = 0;
+let yaw = -0.58, pitch = 0.58, zoom = 1.72, dragging = false, lx = 0, ly = 0;
 let showBed = true, flipped = false, mode = 'full', animating = false, animPhase = 0;
 
 const sliders = ['collar','body','clear','nw','nd','slide','jr','wc','pt','rw','sp','xp','shd','ssd'];
@@ -182,6 +183,24 @@ sliders.forEach(id => {
 });
 document.getElementById('jstyle').addEventListener('change', render);
 document.getElementById('mtype').addEventListener('change', render);
+document.getElementById('tmode').addEventListener('change', render);
+document.getElementById('inc-sg').addEventListener('change', render);
+
+function testDims(p) {
+  const tmode = document.getElementById('tmode').value;
+  const incSG = document.getElementById('inc-sg').checked;
+  const rBot  = p.ibd / 2;
+  const rCol  = p.icd / 2;
+  const rSlot = rBot + p.nd;
+  if (tmode === 'funnel_20min') {
+    const rOutBot = rSlot + 3.0;
+    const rOutTop = Math.max(rCol + 5.0, rOutBot);
+    const h = 2.0 + p.ch + 2.5;
+    return { tmode, incSG, rBot, rCol, rSlot, rOutBot, rOutTop, h, ord: rOutTop * 2 };
+  }
+  const rOut = rSlot + 5.0;
+  return { tmode, incSG, rBot, rCol, rSlot, rOutBot: rOut, rOutTop: rOut, h: 4.0, ord: rOut * 2 };
+}
 
 function P() {
   const collar = +document.getElementById('collar').value;
@@ -219,6 +238,7 @@ function setMode(m) {
   mode = m;
   document.getElementById('mode-full').classList.toggle('active', m === 'full');
   document.getElementById('mode-test').classList.toggle('active', m === 'test');
+  document.getElementById('test-opts').style.display = (m === 'test') ? 'block' : 'none';
   render();
 }
 function setCam(p, y) { pitch = p; yaw = y; render(); }
@@ -269,9 +289,10 @@ canvas.addEventListener('wheel', e => {
 }, {passive: false});
 
 function proj(x, y, z, p) {
+  const td    = testDims(p);
   const cyRef = (mode === 'test') ? 0 : p.ty * 0.5;
-  const zRef  = (mode === 'test') ? 8 : p.ph * 0.5;
-  let zz = flipped ? ((mode === 'test' ? 16 : p.ph) - z) : z;
+  const zRef  = (mode === 'test') ? td.h * 0.5 : p.ph * 0.5;
+  let zz = flipped ? ((mode === 'test' ? td.h : p.ph) - z) : z;
   const rx = x, ry = y - cyRef, rz = zz - zRef;
   const cy = Math.cos(yaw), sy = Math.sin(yaw);
   const cp = Math.cos(pitch), sp = Math.sin(pitch);
@@ -302,37 +323,213 @@ function faceLight(pts) {
   return 0.58 + 0.45 * dot;
 }
 
+function addNestedScrewGauge(p, addQ, addT) {
+  const pw = Math.max(62.0, p.sp + p.xp + p.shd + 14.2);
+  const ph = 26.0, pt = 3.6;
+  const hW = pw / 2, hH = ph / 2;
+  const yEntry = -5.5, yLock = 4.5;
+  const rE = p.shd / 2, rS = p.ssd / 2, xp2 = p.xp / 2;
+  const dxBox = Math.min(p.sp / 2 - 0.5, rE + xp2 + 2.4);
+
+  const addBox = (x0, x1, y0, y1, z0, z1, topCol, botCol, sideCol) => {
+    addQ([x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1], topCol);
+    addQ([x0,y0,z0],[x0,y1,z0],[x1,y1,z0],[x1,y0,z0], botCol);
+    if (sideCol) {
+      addQ([x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1], sideCol);
+      addQ([x1,y1,z0],[x0,y1,z0],[x0,y1,z1],[x1,y1,z1], sideCol);
+    }
+  };
+
+  // Solid X-strips around the two keyhole regions + outer perimeter walls
+  const xL = -p.sp / 2 - dxBox, xLM = -p.sp / 2 + dxBox;
+  const xRM = p.sp / 2 - dxBox, xR = p.sp / 2 + dxBox;
+  addBox(-hW, xL, -hH, hH, 0, pt, '#38bdf8', '#0284c7', '#0ea5e9');
+  addBox(xLM, xRM, -hH, hH, 0, pt, '#38bdf8', '#0284c7', '#0ea5e9');
+  addBox(xR, hW, -hH, hH, 0, pt, '#38bdf8', '#0284c7', '#0ea5e9');
+  addQ([-hW,-hH,0],[-hW,-hH,pt],[-hW,hH,pt],[-hW,hH,0], '#0284c7');
+  addQ([hW,-hH,0],[hW,hH,0],[hW,hH,pt],[hW,-hH,pt], '#0284c7');
+
+  // Keyhole regions with open through-cutouts (9.2 mm entry, 5.1 mm catch slot, 10 mm drop)
+  const sinInt = Math.sqrt(Math.max(0, 1 - (rS / rE) * (rS / rE)));
+  const aInt = Math.acos(Math.min(0.99, rS / rE));
+  const yInt = yEntry + rE * sinInt;
+
+  for (const s of [-1, 1]) {
+    const sx = s * p.sp / 2;
+    addQ([sx-dxBox,-hH,0],[sx+dxBox,-hH,0],[sx+dxBox,-hH,pt],[sx-dxBox,-hH,pt], '#0ea5e9');
+    addQ([sx+dxBox,hH,0],[sx-dxBox,hH,0],[sx-dxBox,hH,pt],[sx+dxBox,hH,pt], '#0ea5e9');
+
+    const loop = [];
+    const nArc = 10;
+    for (let i = 0; i <= nArc; i++) {
+      const a = -Math.PI / 2 + (aInt + Math.PI / 2) * (i / nArc);
+      loop.push([sx + xp2 + rE * Math.cos(a), yEntry + rE * Math.sin(a)]);
+    }
+    for (let i = 0; i <= 6; i++) {
+      const a = (Math.PI / 2) * (i / 6);
+      loop.push([sx + xp2 + rS * Math.cos(a), yLock + rS * Math.sin(a)]);
+    }
+    for (let i = 0; i <= 6; i++) {
+      const a = Math.PI / 2 + (Math.PI / 2) * (i / 6);
+      loop.push([sx - xp2 + rS * Math.cos(a), yLock + rS * Math.sin(a)]);
+    }
+    loop.push([sx - xp2 - rS, yInt]);
+    for (let i = 0; i <= nArc; i++) {
+      const a = (Math.PI - aInt) + (Math.PI / 2 + aInt) * (i / nArc);
+      loop.push([sx - xp2 + rE * Math.cos(a), yEntry + rE * Math.sin(a)]);
+    }
+
+    const toBox = (kx, ky) => {
+      const dx = kx - sx, dy = ky - yEntry;
+      const tx = dx > 1e-6 ? dxBox / dx : (dx < -1e-6 ? -dxBox / dx : 1e9);
+      const ty = dy > 1e-6 ? (hH - yEntry) / dy : (dy < -1e-6 ? (-hH - yEntry) / dy : 1e9);
+      const t = Math.min(tx, ty);
+      return [sx + t * dx, yEntry + t * dy];
+    };
+
+    for (let i = 0; i < loop.length; i++) {
+      const [kx0, ky0] = loop[i];
+      const [kx1, ky1] = loop[(i + 1) % loop.length];
+      const [ox0, oy0] = toBox(kx0, ky0);
+      const [ox1, oy1] = toBox(kx1, ky1);
+
+      // Inner keyhole bore vertical wall
+      addQ([kx0,ky0,0],[kx0,ky0,pt],[kx1,ky1,pt],[kx1,ky1,0], '#0f172a');
+
+      const onSameEdge = Math.abs(ox0 - ox1) < 1e-3 || Math.abs(oy0 - oy1) < 1e-3;
+      if (onSameEdge) {
+        addQ([kx0,ky0,pt],[kx1,ky1,pt],[ox1,oy1,pt],[ox0,oy0,pt], '#38bdf8');
+        addQ([kx0,ky0,0],[ox0,oy0,0],[ox1,oy1,0],[kx1,ky1,0], '#0284c7');
+      } else {
+        const cx = (Math.abs(Math.abs(ox0 - sx) - dxBox) < 1e-2) ? ox0 : ox1;
+        const cy = (Math.abs(Math.abs(oy0) - hH) < 1e-2) ? oy0 : oy1;
+        addT([kx0,ky0,pt],[kx1,ky1,pt],[cx,cy,pt], '#38bdf8');
+        addT([kx0,ky0,pt],[cx,cy,pt],[ox0,oy0,pt], '#38bdf8');
+        addT([kx1,ky1,pt],[ox1,oy1,pt],[cx,cy,pt], '#38bdf8');
+        addT([kx0,ky0,0],[cx,cy,0],[kx1,ky1,0], '#0284c7');
+        addT([kx0,ky0,0],[ox0,oy0,0],[cx,cy,0], '#0284c7');
+        addT([kx1,ky1,0],[cx,cy,0],[ox1,oy1,0], '#0284c7');
+      }
+    }
+  }
+}
+
 function buildGeometry(p, includeBowlPreview) {
   const faces = [];
   const addQ = (a, b, c, d, col, alpha=1.0) => faces.push({pts:[a,b,c,d], col, alpha});
   const addT = (a, b, c, col, alpha=1.0) => faces.push({pts:[a,b,c], col, alpha});
 
   const isTest = (mode === 'test');
+  const td     = testDims(p);
   const ringCY = isTest ? 0 : p.cy;
-  const zTop   = isTest ? Math.max(16, 4 + p.ch + 3) : p.ph;
+  const zTop   = isTest ? td.h : p.ph;
   const zBot   = isTest ? 0 : (p.ph - p.rh);
-  const zSeat  = isTest ? (zTop - 4.0) : (p.ph - 7.5);
-  const zCham  = zSeat - p.ch;
+  const zSeat  = isTest ? (td.tmode === 'funnel_20min' ? (zTop - 2.5) : zTop) : (p.ph - 7.5);
+  const zCham  = isTest ? (td.tmode === 'funnel_20min' ? 2.0 : zTop) : (zSeat - p.ch);
 
   const rOut = p.ord / 2, rCol = p.icd / 2, rBod = p.ibd / 2;
 
   if (!isTest) {
     const hw = p.pw / 2;
-    // Backplate
-    addQ([-hw,0,0],[hw,0,0],[hw,0,zTop],[-hw,0,zTop], '#64748b');
+    // Backplate (upper solid band z=29..zTop, lower band z=0..29 tessellated around 38-40mm mounts)
+    const zSplit = 29.0;
+    addQ([-hw,0,zSplit],[hw,0,zSplit],[hw,0,zTop],[-hw,0,zTop], '#64748b');
     addQ([-hw,p.pt,0],[hw,p.pt,0],[hw,p.pt,zTop],[-hw,p.pt,zTop], '#94a3b8');
     addQ([-hw,0,zTop],[hw,0,zTop],[hw,p.pt,zTop],[-hw,p.pt,zTop], '#cbd5e1');
     addQ([-hw,0,0],[hw,0,0],[hw,p.pt,0],[-hw,p.pt,0], '#475569');
     addQ([-hw,0,0],[-hw,p.pt,0],[-hw,p.pt,zTop],[-hw,0,zTop], '#64748b');
     addQ([hw,0,0],[hw,p.pt,0],[hw,p.pt,zTop],[hw,0,zTop], '#64748b');
 
-    // Exact Tangent Neck Bridge (meets outer ring rim at rOut — ZERO circle overlap or flicker!)
+    const rE = p.shd / 2, rS = p.ssd / 2, xp2 = p.xp / 2;
+    const dxMount = Math.min(p.sp / 2 - 0.5, (p.mtype === 'keyhole' ? rE + xp2 : 3.0 + rS) + 3.0);
+    const xL = -p.sp / 2 - dxMount, xLM = -p.sp / 2 + dxMount;
+    const xRM = p.sp / 2 - dxMount, xR = p.sp / 2 + dxMount;
+    addQ([-hw,0,0],[xL,0,0],[xL,0,zSplit],[-hw,0,zSplit], '#64748b');
+    addQ([xLM,0,0],[xRM,0,0],[xRM,0,zSplit],[xLM,0,zSplit], '#64748b');
+    addQ([xR,0,0],[hw,0,0],[hw,0,zSplit],[xR,0,zSplit], '#64748b');
+
+    for (const s of [-1, 1]) {
+      const sx = s * p.sp / 2;
+      const zMid = p.mtype === 'keyhole' ? 12.0 : 15.0;
+      const loop = [];
+      if (p.mtype === 'keyhole') {
+        const zLock = 22.0;
+        const aInt = Math.acos(Math.min(0.99, rS / rE));
+        const zInt = zMid + rE * Math.sqrt(Math.max(0, 1 - (rS / rE) * (rS / rE)));
+        for (let i = 0; i <= 8; i++) {
+          const a = -Math.PI / 2 + (aInt + Math.PI / 2) * (i / 8);
+          loop.push([sx + xp2 + rE * Math.cos(a), zMid + rE * Math.sin(a)]);
+        }
+        for (let i = 0; i <= 5; i++) {
+          const a = (Math.PI / 2) * (i / 5);
+          loop.push([sx + xp2 + rS * Math.cos(a), zLock + rS * Math.sin(a)]);
+        }
+        for (let i = 0; i <= 5; i++) {
+          const a = Math.PI / 2 + (Math.PI / 2) * (i / 5);
+          loop.push([sx - xp2 + rS * Math.cos(a), zLock + rS * Math.sin(a)]);
+        }
+        loop.push([sx - xp2 - rS, zInt]);
+        for (let i = 0; i <= 8; i++) {
+          const a = (Math.PI - aInt) + (Math.PI / 2 + aInt) * (i / 8);
+          loop.push([sx - xp2 + rE * Math.cos(a), zMid + rE * Math.sin(a)]);
+        }
+      } else {
+        const st2 = 3.0;
+        for (let i = 0; i <= 8; i++) {
+          const a = -Math.PI / 2 + Math.PI * (i / 8);
+          loop.push([sx + st2 + rS * Math.cos(a), zMid + rS * Math.sin(a)]);
+        }
+        for (let i = 0; i <= 8; i++) {
+          const a = Math.PI / 2 + Math.PI * (i / 8);
+          loop.push([sx - st2 + rS * Math.cos(a), zMid + rS * Math.sin(a)]);
+        }
+      }
+
+      const toBoxXZ = (kx, kz) => {
+        const dx = kx - sx, dz = kz - zMid;
+        const tx = dx > 1e-6 ? dxMount / dx : (dx < -1e-6 ? -dxMount / dx : 1e9);
+        const tz = dz > 1e-6 ? (zSplit - zMid) / dz : (dz < -1e-6 ? -zMid / dz : 1e9);
+        const t = Math.min(tx, tz);
+        return [sx + t * dx, zMid + t * dz];
+      };
+
+      for (let i = 0; i < loop.length; i++) {
+        const [kx0, kz0] = loop[i];
+        const [kx1, kz1] = loop[(i + 1) % loop.length];
+        const [ox0, oz0] = toBoxXZ(kx0, kz0);
+        const [ox1, oz1] = toBoxXZ(kx1, kz1);
+
+        // Inner keyhole/slot bore depth (y = 0 .. p.pt)
+        addQ([kx0,0,kz0],[kx1,0,kz1],[kx1,p.pt,kz1],[kx0,p.pt,kz0], p.mtype === 'keyhole' ? '#1e293b' : '#0f172a');
+
+        const onSameEdge = Math.abs(ox0 - ox1) < 1e-3 || Math.abs(oz0 - oz1) < 1e-3;
+        if (onSameEdge) {
+          addQ([kx0,0,kz0],[ox0,0,oz0],[ox1,0,oz1],[kx1,0,kz1], '#64748b');
+        } else {
+          const cx = (Math.abs(Math.abs(ox0 - sx) - dxMount) < 1e-2) ? ox0 : ox1;
+          const cz = (Math.abs(oz0) < 1e-2 || Math.abs(oz0 - zSplit) < 1e-2) ? oz0 : oz1;
+          addT([kx0,0,kz0],[cx,0,cz],[kx1,0,kz1], '#64748b');
+          addT([kx0,0,kz0],[ox0,0,oz0],[cx,0,cz], '#64748b');
+          addT([kx1,0,kz1],[cx,0,cz],[ox1,0,oz1], '#64748b');
+        }
+      }
+      // Visible rear pocket floor (amber accent at y = 3.5 mm for keyhole) or through-bore shadow
+      if (p.mtype === 'keyhole') {
+        const hwE = rE + xp2, hwS = rS + xp2;
+        addQ([sx-hwE,3.5,zMid-rE],[sx+hwE,3.5,zMid-rE],[sx+hwE,3.5,22+rS],[sx-hwE,3.5,22+rS], '#eab308');
+        addQ([sx-hwS,3.6,zMid],[sx+hwS,3.6,zMid],[sx+hwS,3.6,22],[sx-hwS,3.6,22], '#0f172a');
+      } else {
+        addQ([sx-3-rS,3.5,zMid-rS],[sx+3+rS,3.5,zMid-rS],[sx+3+rS,3.5,zMid+rS],[sx-3-rS,3.5,zMid+rS], '#0f172a');
+      }
+    }
+
+    // Exact Tangent Neck Bridge (meets outer ring rim at rOut — ZERO bore overlap or flicker!)
     const dyC = ringCY - p.pt;
     const distC = Math.hypot(hw, dyC);
     const alpha = Math.atan2(-dyC, hw);
     const delta = Math.acos(Math.min(0.999, rOut / distC));
-    const thetaR = alpha + delta;           // Right outer tangent angle
-    const thetaL = -Math.PI - thetaR;       // Left outer tangent angle (rear -Y arc)
+    const thetaR = alpha + delta;           // Right outer tangent angle (back-facing arc)
+    const thetaL = -Math.PI - thetaR;       // Left outer tangent angle (-174 deg -> -90 deg -> -6 deg)
     const xTR = rOut * Math.cos(thetaR), yTR = ringCY + rOut * Math.sin(thetaR);
     const xTL = rOut * Math.cos(thetaL), yTL = ringCY + rOut * Math.sin(thetaL);
 
@@ -341,7 +538,7 @@ function buildGeometry(p, includeBowlPreview) {
     addQ([hw,p.pt,zBot],[xTR,yTR,zBot],[xTR,yTR,zTop],[hw,p.pt,zTop], '#7c8ea3');
 
     // Subdivided curved-edge fan from backplate front edge to outer ring arc (radius = rOut)
-    const nArc = 36;
+    const nArc = 24;
     for (let i = 0; i < nArc; i++) {
       const f0 = i / nArc, f1 = (i + 1) / nArc;
       const bx0 = -hw + (2 * hw) * f0, bx1 = -hw + (2 * hw) * f1;
@@ -386,21 +583,9 @@ function buildGeometry(p, includeBowlPreview) {
       addQ([x0, p.pt, 2], [x0, p.pt, zBot], [x1, p.pt, zBot], [x1, p.pt, 2], '#64748b');
     }
 
-    // 38-40 mm tolerant keyhole / slotted markers on wall face
-    for (const s of [-1, 1]) {
-      const sx = s * p.sp / 2;
-      if (p.mtype === 'keyhole') {
-        const hwE = (p.shd + p.xp) / 2, hwS = (p.ssd + p.xp) / 2, rE = p.shd / 2;
-        addQ([sx-hwE,-0.3,12-rE],[sx+hwE,-0.3,12-rE],[sx+hwE,-0.3,22+rE],[sx-hwE,-0.3,22+rE], '#eab308');
-        addQ([sx-hwS,-0.45,12],[sx+hwS,-0.45,12],[sx+hwS,-0.45,22],[sx-hwS,-0.45,22], '#0f172a');
-        addQ([sx-hwE*0.85,-0.45,12-rE*1.25],[sx+hwE*0.85,-0.45,12-rE*1.25],[sx+hwE*0.85,-0.45,12+rE*0.75],[sx-hwE*0.85,-0.45,12+rE*0.75], '#0f172a');
-      } else {
-        addQ([sx-5,-0.45,12.5],[sx+5,-0.45,12.5],[sx+5,-0.45,17.5],[sx-5,-0.45,17.5], '#0f172a');
-      }
-    }
   }
 
-  // Closed Ring with 45-deg self-supporting chamfer & 4 full-height OPEN-BOTTOM female slots
+  // Closed Ring / Fast Fit Gauge with 4 full-height OPEN-BOTTOM female slots
   const N = 72;
   const halfAng = Math.asin(Math.min(0.9, (p.nw / 2) / rBod)) * 180 / Math.PI;
   const inNotch = (ang) => {
@@ -408,25 +593,38 @@ function buildGeometry(p, includeBowlPreview) {
     return [45, 135, 225, 315].some(c => Math.abs(deg - c) < halfAng);
   };
   const notchFlags = Array.from({length: N}, (_, i) => inNotch(((i + 0.5) / N) * Math.PI * 2));
-  const rSlot = Math.min(rOut - 2.0, rBod + p.nd);
+  const rOutBot = isTest ? td.rOutBot : rOut;
+  const rOutTop = isTest ? td.rOutTop : rOut;
+  const rSlot = isTest ? (rBod + p.nd) : Math.min(rOut - 2.0, rBod + p.nd);
+
   for (let i = 0; i < N; i++) {
     const a0 = (i / N) * Math.PI * 2, a1 = ((i + 1) / N) * Math.PI * 2;
     const notch = notchFlags[i];
     const prevNotch = notchFlags[(i - 1 + N) % N];
     const c0 = Math.cos(a0), s0 = Math.sin(a0), c1 = Math.cos(a1), s1 = Math.sin(a1);
     const ri = notch ? rSlot : rBod;
-    const rTopIn = notch ? Math.max(rCol, rSlot) : rCol;
+    const rTopIn = (isTest && td.tmode === 'wafer_12min')
+      ? (notch ? rSlot : rBod)
+      : (notch ? Math.max(rCol, rSlot) : rCol);
 
-    // Outer wall
-    addQ([rOut*c0, ringCY+rOut*s0, zBot],[rOut*c1, ringCY+rOut*s1, zBot],[rOut*c1, ringCY+rOut*s1, zTop],[rOut*c0, ringCY+rOut*s0, zTop], '#94a3b8');
+    // Outer wall (contoured in funnel_20min mode, vertical in wafer_12min & full bracket)
+    if (isTest && td.tmode === 'funnel_20min') {
+      addQ([rOutBot*c0, ringCY+rOutBot*s0, zBot],[rOutBot*c1, ringCY+rOutBot*s1, zBot],[rOutBot*c1, ringCY+rOutBot*s1, zCham],[rOutBot*c0, ringCY+rOutBot*s0, zCham], '#94a3b8');
+      addQ([rOutBot*c0, ringCY+rOutBot*s0, zCham],[rOutBot*c1, ringCY+rOutBot*s1, zCham],[rOutTop*c1, ringCY+rOutTop*s1, zSeat],[rOutTop*c0, ringCY+rOutTop*s0, zSeat], '#cbd5e1');
+      addQ([rOutTop*c0, ringCY+rOutTop*s0, zSeat],[rOutTop*c1, ringCY+rOutTop*s1, zSeat],[rOutTop*c1, ringCY+rOutTop*s1, zTop],[rOutTop*c0, ringCY+rOutTop*s0, zTop], '#94a3b8');
+    } else {
+      addQ([rOutBot*c0, ringCY+rOutBot*s0, zBot],[rOutBot*c1, ringCY+rOutBot*s1, zBot],[rOutTop*c1, ringCY+rOutTop*s1, zTop],[rOutTop*c0, ringCY+rOutTop*s0, zTop], '#94a3b8');
+    }
     // Top face
-    addQ([rTopIn*c0, ringCY+rTopIn*s0, zTop],[rOut*c0, ringCY+rOut*s0, zTop],[rOut*c1, ringCY+rOut*s1, zTop],[rTopIn*c1, ringCY+rTopIn*s1, zTop], '#e2e8f0');
+    addQ([rTopIn*c0, ringCY+rTopIn*s0, zTop],[rOutTop*c0, ringCY+rOutTop*s0, zTop],[rOutTop*c1, ringCY+rOutTop*s1, zTop],[rTopIn*c1, ringCY+rTopIn*s1, zTop], '#e2e8f0');
     // Bottom face (100% open notches!)
-    addQ([ri*c0, ringCY+ri*s0, zBot],[rOut*c0, ringCY+rOut*s0, zBot],[rOut*c1, ringCY+rOut*s1, zBot],[ri*c1, ringCY+ri*s1, zBot], notch ? '#2563eb' : '#475569');
+    addQ([ri*c0, ringCY+ri*s0, zBot],[rOutBot*c0, ringCY+rOutBot*s0, zBot],[rOutBot*c1, ringCY+rOutBot*s1, zBot],[ri*c1, ringCY+ri*s1, zBot], notch ? '#2563eb' : '#475569');
 
     if (notch) {
       // Continuous vertical back wall of the full-height female slot (bottom to top!)
       addQ([rTopIn*c0, ringCY+rTopIn*s0, zBot],[rTopIn*c1, ringCY+rTopIn*s1, zBot],[rTopIn*c1, ringCY+rTopIn*s1, zTop],[rTopIn*c0, ringCY+rTopIn*s0, zTop], '#2563eb');
+    } else if (isTest && td.tmode === 'wafer_12min') {
+      addQ([rBod*c0, ringCY+rBod*s0, zBot],[rBod*c1, ringCY+rBod*s1, zBot],[rBod*c1, ringCY+rBod*s1, zTop],[rBod*c0, ringCY+rBod*s0, zTop], '#64748b');
     } else {
       // Upper collar bore + 45-deg self-supporting chamfer + lower body guide bore
       addQ([rCol*c0, ringCY+rCol*s0, zSeat],[rCol*c1, ringCY+rCol*s1, zSeat],[rCol*c1, ringCY+rCol*s1, zTop],[rCol*c0, ringCY+rCol*s0, zTop], '#cbd5e1');
@@ -436,15 +634,22 @@ function buildGeometry(p, includeBowlPreview) {
 
     // Close radial side walls wherever a notch starts or ends (ELIMINATES HOLLOW GAPS!)
     if (notch !== prevNotch) {
-      const rEdge = Math.max(rCol, rSlot);
-      // Lower rectangular section (zBot .. zCham) from rBod to rEdge
-      addQ([rBod*c0, ringCY+rBod*s0, zBot],[rEdge*c0, ringCY+rEdge*s0, zBot],[rEdge*c0, ringCY+rEdge*s0, zCham],[rBod*c0, ringCY+rBod*s0, zCham], '#1d4ed8');
-      // Triangular/trapezoidal chamfer section (zCham .. zSeat)
-      addQ([rBod*c0, ringCY+rBod*s0, zCham],[rEdge*c0, ringCY+rEdge*s0, zCham],[rEdge*c0, ringCY+rEdge*s0, zSeat],[rCol*c0, ringCY+rCol*s0, zSeat], '#1e40af');
-      if (rEdge > rCol + 0.05) {
-        addQ([rCol*c0, ringCY+rCol*s0, zSeat],[rEdge*c0, ringCY+rEdge*s0, zSeat],[rEdge*c0, ringCY+rEdge*s0, zTop],[rCol*c0, ringCY+rCol*s0, zTop], '#1e3a8a');
+      if (isTest && td.tmode === 'wafer_12min') {
+        addQ([rBod*c0, ringCY+rBod*s0, zBot],[rSlot*c0, ringCY+rSlot*s0, zBot],[rSlot*c0, ringCY+rSlot*s0, zTop],[rBod*c0, ringCY+rBod*s0, zTop], '#1d4ed8');
+      } else {
+        const rEdge = Math.max(rCol, rSlot);
+        addQ([rBod*c0, ringCY+rBod*s0, zBot],[rEdge*c0, ringCY+rEdge*s0, zBot],[rEdge*c0, ringCY+rEdge*s0, zCham],[rBod*c0, ringCY+rBod*s0, zCham], '#1d4ed8');
+        addQ([rBod*c0, ringCY+rBod*s0, zCham],[rEdge*c0, ringCY+rEdge*s0, zCham],[rEdge*c0, ringCY+rEdge*s0, zSeat],[rCol*c0, ringCY+rCol*s0, zSeat], '#1e40af');
+        if (rEdge > rCol + 0.05) {
+          addQ([rCol*c0, ringCY+rCol*s0, zSeat],[rEdge*c0, ringCY+rEdge*s0, zSeat],[rEdge*c0, ringCY+rEdge*s0, zTop],[rCol*c0, ringCY+rCol*s0, zTop], '#1e3a8a');
+        }
       }
     }
+  }
+
+  // Nested 62 x 26 x 3.6 mm screw test plate centered inside the empty 93.4 mm bore
+  if (isTest && td.incSG) {
+    addNestedScrewGauge(p, addQ, addT);
   }
 
   // Optional translucent Kent Bowl + 4 Tapered Orange Ribs (5.6 mm wide, 2.5 -> 8.0 mm deep)
@@ -486,23 +691,35 @@ function render() {
   const p = P();
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  const maxX = mode === 'test' ? p.ord : Math.max(p.pw, p.ord);
-  const maxY = mode === 'test' ? p.ord : p.ty;
-  const maxZ = mode === 'test' ? Math.max(16, 4 + p.ch + 3) : p.ph;
+  const td   = testDims(p);
+  const maxX = mode === 'test' ? td.ord : Math.max(p.pw, p.ord);
+  const maxY = mode === 'test' ? td.ord : p.ty;
+  const maxZ = mode === 'test' ? td.h : p.ph;
   const fitsBed = maxX <= 179.5 && maxY <= 179.5;
-  const wallOK  = p.minWall >= 6.0;
+  const wallOK  = mode === 'test' ? true : (p.minWall >= 6.0);
   const webOK   = p.mtype !== 'keyhole' || p.cWeb >= 16.0;
+  const slotW   = p.ssd + p.xp;
+  const pullThroughRisk = slotW > (p.shd - 1.2) - 2.0;
+  const catchPerSide = ((p.shd - 1.2) - slotW) / 2;
+
+  const wallBadgeText = mode === 'test'
+    ? (td.tmode === 'funnel_20min' ? '3.0mm SLIM FUNNEL (20-MIN)' : '5.0mm WAFER WALL (12-MIN)')
+    : (wallOK ? `NOTCH WALL OK (${p.minWall.toFixed(1)}mm)` : 'THIN WALL (<6mm)');
 
   document.getElementById('dims-line').innerHTML =
     `Footprint: <b>${maxX.toFixed(1)} × ${maxY.toFixed(1)} × ${maxZ.toFixed(1)} mm</b> | ` +
-    `45° Chamfer: <b>${p.ch.toFixed(1)} mm</b> | Min Notch Wall: <b>${p.minWall.toFixed(1)} mm</b>` +
-    (p.mtype === 'keyhole' && mode === 'full' ? ` | Screw Range: <b>${(p.sp - p.xp/2).toFixed(1)}–${(p.sp + p.xp/2).toFixed(1)} mm</b>` : '');
+    (mode === 'test' && td.tmode === 'wafer_12min'
+      ? `Bore: <b>${p.ibd.toFixed(1)} mm</b> | Notch Wall: <b>5.0 mm</b>`
+      : `45° Chamfer: <b>${p.ch.toFixed(1)} mm</b> | Min Notch Wall: <b>${(mode === 'test' ? 3.0 : p.minWall).toFixed(1)} mm</b>`) +
+    ((p.mtype === 'keyhole' || (mode === 'test' && td.incSG)) ? ` | Screw Range: <b>${(p.sp - p.xp/2).toFixed(1)}–${(p.sp + p.xp/2).toFixed(1)} mm</b>` : '');
 
   document.getElementById('badges').innerHTML =
     `<span class="badge ${fitsBed?'ok':'warn'}">${fitsBed?'A1 MINI 180×180 OK':'EXCEEDS 180mm BED'}</span>` +
-    `<span class="badge ${wallOK?'ok':'warn'}">${wallOK?'NOTCH WALL OK ('+p.minWall.toFixed(1)+'mm)':'THIN WALL (<6mm)'}</span>` +
+    `<span class="badge ${wallOK?'ok':'warn'}">${wallBadgeText}</span>` +
     `<span class="badge ok">0 SUPPORTS (UPSIDE-DOWN)</span>` +
-    `<span class="badge ${webOK?'ok':'warn'}">${webOK?'OPEN-BOTTOM SLOTS':'NARROW SCREW WEB'}</span>`;
+    ((p.mtype === 'keyhole' || (mode === 'test' && td.incSG))
+      ? `<span class="badge ${pullThroughRisk?'warn':'ok'}">${pullThroughRisk?'PULL-THROUGH RISK ('+slotW.toFixed(1)+'mm)':'KEYHOLE CATCH OK ('+catchPerSide.toFixed(2)+'mm/side)'}</span>`
+      : `<span class="badge ${webOK?'ok':'warn'}">${webOK?'OPEN-BOTTOM SLOTS':'NARROW SCREW WEB'}</span>`);
 
   if (showBed) {
     const zBed = flipped ? maxZ : 0;
@@ -545,8 +762,9 @@ function render() {
 
 function buildCompleteSCAD() {
   const p = P();
+  const td = testDims(p);
   return `// ============================================================================
-// KENT 10-INCH (3/8" PORT) RO PRE-FILTER COLLAR WALL BRACKET — v2.3 SOLID FIX
+// KENT 10-INCH (3/8" PORT) RO PRE-FILTER COLLAR WALL BRACKET — v2.4 SOLID FIX
 // 100% Manifold CSG: rotate([0,180,0]) (+1 det), rotate_extrude bore, 2D joint
 // ============================================================================
 
@@ -561,7 +779,7 @@ screw_spacing       = ${p.sp};
 keyhole_x_play      = ${p.xp};
 screw_shaft_d       = ${p.ssd};
 screw_head_d        = ${p.shd};
-keyhole_pocket_d    = 3.8;
+keyhole_pocket_d    = 3.5;
 keyhole_drop        = 10.0;
 slot_travel_x       = 6.0;
 joint_style         = "${p.jstyle}";
@@ -574,6 +792,8 @@ ring_wall_thick     = ${p.rw};
 ring_height         = 26.0;
 collar_seat_depth   = 7.5;
 test_fit_ring_only  = ${mode === 'test' ? 'true' : 'false'};
+test_mode           = "${td.tmode}";
+include_screw_gauge = ${td.incSG ? 'true' : 'false'};
 print_upside_down   = true;
 $fn = 128;
 
@@ -652,18 +872,55 @@ module full_bracket_upright() {
     }
 }
 
-module fit_test_ring() {
-    test_h = max(16.0, 4.0 + chamfer_h + 3.0);
+module wafer_12min() {
+    r_bot = inner_body_d / 2.0;
+    r_out = r_bot + notch_depth + 5.0;
+    wafer_h = 4.0;
     difference() {
-        cylinder(d = outer_ring_d, h = test_h);
-        stepped_bore_cutter(inner_body_d/2, inner_collar_d/2, 0, test_h, 4.0, chamfer_h);
-        for (i = [0:3]) rotate([0, 0, notch_start_angle + i*90]) translate([inner_body_d/2 - 2, -notch_width/2, -2]) cube([notch_depth + 2, notch_width, test_h + 4]);
+        cylinder(r = r_out, h = wafer_h);
+        translate([0, 0, -1.5]) cylinder(r = r_bot, h = wafer_h + 3.0);
+        for (i = [0:3]) rotate([0, 0, notch_start_angle + i*90]) translate([r_bot - 2, -notch_width/2, -1.5]) cube([notch_depth + 2, notch_width, wafer_h + 3]);
+    }
+}
+
+module funnel_20min() {
+    r_bot = inner_body_d / 2.0; r_top = inner_collar_d / 2.0;
+    r_slot = r_bot + notch_depth;
+    r_out_bot = r_slot + 3.0; r_out_top = max(r_top + 5.0, r_out_bot);
+    guide_h = 2.0; seat_h = 2.5; funnel_h = guide_h + chamfer_h + seat_h;
+    difference() {
+        rotate_extrude(convexity = 10)
+            polygon([[r_bot,0],[r_out_bot,0],[r_out_bot,guide_h],[r_out_top,guide_h+chamfer_h],[r_out_top,funnel_h],[r_top,funnel_h],[r_top,guide_h+chamfer_h],[r_bot,guide_h]]);
+        for (i = [0:3]) rotate([0, 0, notch_start_angle + i*90]) translate([r_bot - 2, -notch_width/2, -1.5]) cube([notch_depth + 2, notch_width, funnel_h + 3]);
+    }
+}
+
+module nested_screw_gauge() {
+    plate_w = max(62.0, screw_spacing + keyhole_x_play + screw_head_d + 14.2);
+    plate_h = 26.0; plate_t = 3.6;
+    y_entry = -keyhole_drop / 2.0 - 0.5; y_lock = y_entry + keyhole_drop;
+    dx_list = (keyhole_x_play > 0.05) ? [-keyhole_x_play/2, keyhole_x_play/2] : [0];
+    difference() {
+        translate([-plate_w/2, -plate_h/2, 0]) cube([plate_w, plate_h, plate_t]);
+        for (side = [-1, 1]) {
+            sx = side * screw_spacing / 2;
+            hull() for (dx = dx_list) translate([sx + dx, y_entry, -1]) cylinder(d = screw_head_d, h = plate_t + 2);
+            hull() for (dx = dx_list) {
+                translate([sx + dx, y_entry, -1]) cylinder(d = screw_shaft_d, h = plate_t + 2);
+                translate([sx + dx, y_lock,  -1]) cylinder(d = screw_shaft_d, h = plate_t + 2);
+            }
+        }
     }
 }
 
 if (test_fit_ring_only) {
-    test_h = max(16.0, 4.0 + chamfer_h + 3.0);
-    if (print_upside_down) translate([0, 0, test_h]) rotate([0, 180, 0]) fit_test_ring(); else fit_test_ring();
+    if (test_mode == "funnel_20min") {
+        funnel_h = 2.0 + chamfer_h + 2.5;
+        if (print_upside_down) translate([0, 0, funnel_h]) rotate([0, 180, 0]) funnel_20min(); else funnel_20min();
+    } else {
+        if (print_upside_down) translate([0, 0, 4.0]) rotate([0, 180, 0]) wafer_12min(); else wafer_12min();
+    }
+    if (include_screw_gauge) nested_screw_gauge();
 } else if (print_upside_down) {
     translate([0, 0, plate_height]) rotate([0, 180, 0]) full_bracket_upright();
 } else {
@@ -676,19 +933,20 @@ function downloadSCAD() {
   const blob = new Blob([buildCompleteSCAD()], {type: 'text/plain'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = mode === 'test' ? 'kent_ro_fit_test_ring_v2_3.scad' : 'kent_ro_bracket_v2_3.scad';
+  a.download = mode === 'test' ? 'kent_ro_fit_gauge_v2_4.scad' : 'kent_ro_bracket_v2_4.scad';
   a.click();
 }
 
 function copySCAD() {
-  navigator.clipboard.writeText(buildCompleteSCAD()).then(() => alert('Complete v2.1 OpenSCAD script copied to clipboard!'));
+  navigator.clipboard.writeText(buildCompleteSCAD()).then(() => alert('Complete v2.4 OpenSCAD script copied to clipboard!'));
 }
 
 function downloadSTL() {
   const p = P();
+  const td = testDims(p);
   const faces = buildGeometry(p, false);
   const tris = [];
-  const zMax = mode === 'test' ? Math.max(16, 4 + p.ch + 3) : p.ph;
+  const zMax = mode === 'test' ? td.h : p.ph;
   // Use +1 determinant 180-deg Y-rotation (NOT Z-mirror!) so normals never invert
   const flipV = (v) => [-v[0], v[1], zMax - v[2]];
   for (const f of faces) {
@@ -698,7 +956,7 @@ function downloadSTL() {
   }
   const buf = new ArrayBuffer(84 + tris.length * 50);
   const dv = new DataView(buf);
-  const hdr = 'Kent 10in RO Bracket v2.1 Preview Mesh (Use OpenSCAD F6 for exact CSG)';
+  const hdr = 'Kent 10in RO Bracket v2.4 Preview Mesh (Use OpenSCAD F6 for exact CSG)';
   for (let i = 0; i < Math.min(80, hdr.length); i++) dv.setUint8(i, hdr.charCodeAt(i));
   dv.setUint32(80, tris.length, true);
   let off = 84;
@@ -715,7 +973,7 @@ function downloadSTL() {
   const blob = new Blob([buf], {type: 'application/octet-stream'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = mode === 'test' ? 'kent_ro_fit_test_ring_v2_3_preview.stl' : 'kent_ro_bracket_v2_3_preview.stl';
+  a.download = mode === 'test' ? 'kent_ro_fit_gauge_v2_4_preview.stl' : 'kent_ro_bracket_v2_4_preview.stl';
   a.click();
 }
 

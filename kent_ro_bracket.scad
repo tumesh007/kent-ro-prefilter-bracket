@@ -1,7 +1,7 @@
 // ============================================================================
-// KENT 10-INCH (3/8" PORT) RO PRE-FILTER COLLAR WALL BRACKET — v2.3 VERIFIED SOLID
+// KENT 10-INCH (3/8" PORT) RO PRE-FILTER COLLAR WALL BRACKET — v2.4 CALIBRATED & SAFE KEYHOLE
 // ============================================================================
-// v2.3 Manifold & Rendering Fixes (fixes hollow/see-through preview & STL):
+// v2.4 Manifold & Rendering Fixes (fixes hollow/see-through preview & STL):
 //   1. Replaced mirror([0,0,1]) (negative determinant) with rotate([0,180,0])
 //      (+1 determinant) so face normals NEVER invert in OpenSCAD F5/F6 or slicers.
 //   2. Replaced 3 coplanar subtracted bore cylinders with ONE rotate_extrude()
@@ -13,28 +13,28 @@
 //   5. Built side gussets as solid 2D-extruded prisms embedded 1.0 mm into walls.
 //
 // Calibrated Dimensions (Kent 10" 3/8" port):
-//   Collar OD = 114.6 mm | Body OD = 98.6 mm | Slots = 7.0 x 8.2 mm (4x @ 45 deg)
-//   Wall Screws = 39.0 +/- 1.5 mm (covers 38 mm wall & 40 mm original mount)
+//   Body OD = 92.0 mm | Collar Funnel = 108-114.6 mm | Slots = 7.0 x 8.5 mm (4x @ 45 deg)
+//   Wall Screws = 38.0 mm spacing | 8.0 mm screw heads -> 9.2 mm entry / 5.1 mm safe slot
 //   A1 Mini Bed Footprint = 133.0 x 171.0 x 66.0 mm (FITS 180x180 mm straight)
 // ============================================================================
 
 /* [1. CALIBRATED KENT HOUSING DIMENSIONS (mm)] */
 bowl_collar_od      = 114.6;  // [108:0.2:126]
-bowl_body_od        = 98.6;   // [90:0.2:110]
+bowl_body_od        = 92.0;   // [90:0.2:110]
 fit_clearance       = 1.4;    // [0.6:0.1:2.5]
 
 /* [2. 4x FULL-HEIGHT FEMALE THROUGH-NOTCHES (Open Bottom)] */
 notch_width         = 7.0;    // [5.5:0.1:16.0]
-notch_depth         = 8.2;    // [3.0:0.1:12.0]
+notch_depth         = 8.5;    // [3.0:0.1:12.0]
 notch_start_angle   = 45.0;   // [0, 45]
 
 /* [3. WALL SCREWS & 38-40 mm TOLERANT KEYHOLE ("EYELET") SLOTS] */
 mount_type          = "keyhole"; // [keyhole, slotted]
-screw_spacing       = 39.0;   // [30:0.5:120]
-keyhole_x_play      = 3.0;    // [0:0.5:8.0]
-screw_shaft_d       = 4.8;    // [3.0:0.1:8.0]
-screw_head_d        = 10.7;   // [6.0:0.1:16.0]
-keyhole_pocket_d    = 3.8;    // [2.0:0.2:6.0]
+screw_spacing       = 38.0;   // [30:0.5:120]
+keyhole_x_play      = 0.6;    // [0:0.5:8.0]
+screw_shaft_d       = 4.5;    // [3.0:0.1:8.0]
+screw_head_d        = 9.2;   // [6.0:0.1:16.0]
+keyhole_pocket_d    = 3.5;    // [2.0:0.2:6.0]
 keyhole_drop        = 10.0;   // [6.0:0.5:16.0]
 slot_travel_x       = 6.0;    // [0:0.5:12.0]
 
@@ -51,8 +51,10 @@ ring_wall_thick     = 8.5;    // [6.5:0.5:12.0]
 ring_height         = 26.0;   // [20.0:1.0:36.0]
 collar_seat_depth   = 7.5;    // [5.0:0.5:12.0]
 
-/* [6. WORKFLOW, PRINT ORIENTATION & A1 MINI CHECK] */
+/* [6. WORKFLOW, FAST FIT GAUGE, PRINT ORIENTATION & A1 MINI CHECK] */
 test_fit_ring_only  = false;
+test_mode           = "wafer_12min"; // [wafer_12min, funnel_20min]
+include_screw_gauge = true;
 print_upside_down   = true;
 show_a1_mini_bed    = false;
 
@@ -79,9 +81,10 @@ ring_bottom_z        = plate_height - eff_ring_h;
 neck_span_x          = plate_width - 2 * gusset_thick;
 
 echo("==================================================================");
-echo(str("v2.3 SOLID CHECK | A1 Mini Bed (180x180mm) -> X: ", max(plate_width, outer_ring_d), " mm | Y: ", total_depth_y, " mm | Z: ", plate_height, " mm"));
+echo(str("v2.4 SOLID CHECK | A1 Mini Bed (180x180mm) -> X: ", max(plate_width, outer_ring_d), " mm | Y: ", total_depth_y, " mm | Z: ", plate_height, " mm"));
 echo(str("Min Outer Ring Wall at Notch -> ", min_notch_outer_wall, " mm (Recommend >= 6.0 mm)"));
 if (mount_type == "keyhole") {
+    echo(str("Keyhole Upper Slot Width -> ", screw_shaft_d + keyhole_x_play, " mm (MUST be <= screw head OD - 2.5 mm to prevent pull-through!)"));
     echo(str("Keyhole Range -> ", screw_spacing - keyhole_x_play/2, " to ", screw_spacing + keyhole_x_play/2, " mm | Front Web: ", keyhole_front_web, " mm | Center Web: ", keyhole_center_web, " mm"));
 }
 echo("==================================================================");
@@ -271,37 +274,114 @@ module full_bracket_upright() {
     }
 }
 
-// ---------------- Quick 10-Minute Fit-Test Ring (16 mm tall, 100% Solid) ----------------
-module fit_test_ring() {
-    test_h = max(16.0, 4.0 + chamfer_h + 3.0);
+// ---------------- Fast Fit-Test Gauges & Nested Screw Gauge ----------------
+
+// 12-min flat wafer gauge: 4.0 mm tall, exact 5.0 mm solid outer wall past notch tips
+module wafer_12min() {
+    r_bot = inner_body_d / 2.0;
+    r_out = r_bot + notch_depth + 5.0; // 46.7 + 8.5 + 5.0 = 60.2 mm (120.4 mm OD)
+    wafer_h = 4.0;
     difference() {
-        cylinder(d = outer_ring_d, h = test_h);
-        stepped_bore_cutter(
-            r_bot  = inner_body_d / 2.0,
-            r_top  = inner_collar_d / 2.0,
-            z_bot  = 0,
-            z_top  = test_h,
-            seat_d = 4.0,
-            cham_h = chamfer_h
-        );
+        cylinder(r = r_out, h = wafer_h);
+        translate([0, 0, -1.5])
+            cylinder(r = r_bot, h = wafer_h + 3.0);
         for (i = [0 : 3]) {
             ang = notch_start_angle + i * 90.0;
             rotate([0, 0, ang])
-                translate([inner_body_d / 2.0 - 2.0, -notch_width / 2.0, -2.0])
-                    cube([notch_depth + 2.0, notch_width, test_h + 4.0]);
+                translate([r_bot - 2.0, -notch_width / 2.0, -1.5])
+                    cube([notch_depth + 2.0, notch_width, wafer_h + 3.0]);
+        }
+    }
+}
+
+// 20-min contoured slim-wall funnel: 15.8 mm tall (2.5 seat + 11.3 chamfer + 2.0 guide)
+module funnel_20min() {
+    r_bot     = inner_body_d / 2.0;
+    r_top     = inner_collar_d / 2.0;
+    r_slot    = r_bot + notch_depth;
+    r_out_bot = r_slot + 3.0;
+    r_out_top = max(r_top + 5.0, r_out_bot);
+    guide_h   = 2.0;
+    seat_h    = 2.5;
+    funnel_h  = guide_h + chamfer_h + seat_h; // 2.0 + 11.3 + 2.5 = 15.8 mm
+
+    difference() {
+        rotate_extrude(convexity = 10)
+            polygon([
+                [r_bot,     0],
+                [r_out_bot, 0],
+                [r_out_bot, guide_h],
+                [r_out_top, guide_h + chamfer_h],
+                [r_out_top, funnel_h],
+                [r_top,     funnel_h],
+                [r_top,     guide_h + chamfer_h],
+                [r_bot,     guide_h]
+            ]);
+        for (i = [0 : 3]) {
+            ang = notch_start_angle + i * 90.0;
+            rotate([0, 0, ang])
+                translate([r_bot - 2.0, -notch_width / 2.0, -1.5])
+                    cube([notch_depth + 2.0, notch_width, funnel_h + 3.0]);
+        }
+    }
+}
+
+// Nested 62.0 x 26.0 x 3.6 mm screw test plate centered inside the 93.4 mm bore (13.1 mm clearance)
+module nested_screw_gauge() {
+    plate_w = max(62.0, screw_spacing + keyhole_x_play + screw_head_d + 14.2);
+    plate_h = 26.0;
+    plate_t = 3.6;
+    y_entry = -keyhole_drop / 2.0 - 0.5;
+    y_lock  = y_entry + keyhole_drop;
+    dx_list = (keyhole_x_play > 0.05) ? [-keyhole_x_play / 2.0, keyhole_x_play / 2.0] : [0];
+
+    difference() {
+        translate([-plate_w / 2.0, -plate_h / 2.0, 0])
+            cube([plate_w, plate_h, plate_t]);
+
+        for (side = [-1, 1]) {
+            sx = side * (screw_spacing / 2.0);
+            // 9.2 mm entry hole
+            hull() {
+                for (dx = dx_list)
+                    translate([sx + dx, y_entry, -1.0])
+                        cylinder(d = screw_head_d, h = plate_t + 2.0);
+            }
+            // 5.1 mm upper catch slot (4.5 mm shaft + 0.6 mm play) over 10.0 mm drop
+            hull() {
+                for (dx = dx_list) {
+                    translate([sx + dx, y_entry, -1.0])
+                        cylinder(d = screw_shaft_d, h = plate_t + 2.0);
+                    translate([sx + dx, y_lock, -1.0])
+                        cylinder(d = screw_shaft_d, h = plate_t + 2.0);
+                }
+            }
         }
     }
 }
 
 // ---------------- Final Render (+1 Determinant Rotation, ZERO Mirroring!) ----------------
 if (test_fit_ring_only) {
-    test_h = max(16.0, 4.0 + chamfer_h + 3.0);
-    if (print_upside_down) {
-        translate([0, 0, test_h])
-            rotate([0, 180, 0])
-                fit_test_ring();
+    if (test_mode == "funnel_20min") {
+        funnel_h = 2.0 + chamfer_h + 2.5;
+        if (print_upside_down) {
+            translate([0, 0, funnel_h])
+                rotate([0, 180, 0])
+                    funnel_20min();
+        } else {
+            funnel_20min();
+        }
     } else {
-        fit_test_ring();
+        if (print_upside_down) {
+            translate([0, 0, 4.0])
+                rotate([0, 180, 0])
+                    wafer_12min();
+        } else {
+            wafer_12min();
+        }
+    }
+    if (include_screw_gauge) {
+        nested_screw_gauge();
     }
 } else if (print_upside_down) {
     translate([0, 0, plate_height])
