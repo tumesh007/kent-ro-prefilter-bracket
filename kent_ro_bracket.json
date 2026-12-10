@@ -1,7 +1,7 @@
 {
   "fileFormatVersion": "1",
   "parameterSets": {
-    "Kent_10in_3_8_v2_1_Keyhole_PETG": {
+    "Kent_10in_3_8_v2_2_Keyhole_PETG": {
       "bowl_collar_od": "114.6",
       "bowl_body_od": "98.6",
       "fit_clearance": "1.4",
@@ -28,7 +28,7 @@
       "print_upside_down": "true",
       "show_a1_mini_bed": "false"
     },
-    "Kent_10in_3_8_v2_1_Slotted_MaxStrength": {
+    "Kent_10in_3_8_v2_2_Slotted_MaxStrength": {
       "bowl_collar_od": "114.6",
       "bowl_body_od": "98.6",
       "fit_clearance": "1.4",
@@ -52,7 +52,7 @@
       "print_upside_down": "true",
       "show_a1_mini_bed": "false"
     },
-    "Quick_10Min_Fit_Test_Ring_v2_1": {
+    "Quick_10Min_Fit_Test_Ring_v2_2": {
       "bowl_collar_od": "114.6",
       "bowl_body_od": "98.6",
       "fit_clearance": "1.4",

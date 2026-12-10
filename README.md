@@ -1,4 +1,4 @@
-# Kent 10-Inch (3/8" Port) RO Pre-Filter Bracket — Parametric 3D CAD & Web App (v2.1)
+# Kent 10-Inch (3/8" Port) RO Pre-Filter Bracket — Parametric 3D CAD & Web App (v2.2)
 
 Parametric, **support-free** 3D-printable replacement wall bracket and interactive browser-based 3D CAD generator for **Kent 10-inch (3/8" port)** RO pre-filter housings whose factory molded top-cap mount has broken.
 
@@ -7,7 +7,7 @@ Engineered for **PETG** on a **Bambu Lab A1 Mini (180 × 180 mm build plate)**.
 - **Interactive 3D Web App (GitHub Pages):** `https://tumesh007.github.io/kent-ro-prefilter-bracket/`
 - **Parametric CAD Source:** `kent_ro_bracket.scad` + `kent_ro_bracket.json`
 
-![Engineering Blueprint v2.1](docs/dimension_blueprint.png)
+![Engineering Blueprint v2.2](docs/dimension_blueprint.png)
 
 ---
 
@@ -18,13 +18,13 @@ Engineered for **PETG** on a **Bambu Lab A1 Mini (180 × 180 mm build plate)**.
 | `index.html` | Zero-dependency interactive 3D CAD inspector, slide-through visualizer, and `.scad` / preview `.stl` generator (GitHub Pages root) |
 | `kent_ro_bracket.scad` | Production parametric OpenSCAD script (gold-standard CSG export for Bambu Studio) |
 | `kent_ro_bracket.json` | Native OpenSCAD Customizer presets (`Keyhole PETG`, `Slotted MaxStrength`, `Quick 10-Min Fit-Test Ring`) |
-| `docs/dimension_blueprint.png` | Calibrated v2.1 engineering blueprint, cross-sections, and Bambu Lab A1 Mini bed verification |
+| `docs/dimension_blueprint.png` | Calibrated v2.2 engineering blueprint, cross-sections, and Bambu Lab A1 Mini bed verification |
 | `ANTIGRAVITY_DEPLOY.md` | Ready-to-run Google Antigravity + `gh` CLI deployment prompt |
 | `.nojekyll` | Instructs GitHub Pages to serve static assets directly without Jekyll processing |
 
 ---
 
-## Calibrated v2.1 Measurements & Verification Status
+## Calibrated v2.2 Measurements & Verification Status
 
 | Parameter | Value (mm) | Status |
 | :--- | :---: | :--- |
@@ -56,7 +56,14 @@ Engineered for **PETG** on a **Bambu Lab A1 Mini (180 × 180 mm build plate)**.
 
 ## Recommended Workflow (Do Not Skip Step 1)
 
-1. **Print the 10-Minute Fit-Test Ring First:** Open `kent_ro_bracket.scad` in OpenSCAD, select preset **`Quick_10Min_Fit_Test_Ring_v2_1`**, press `F6` → Export STL, and print (~12 g PETG). Verify the 4 tapered ribs slide smoothly through the open-bottom slots and the `114.6 mm` collar seats cleanly.
-2. **Verify Wall Screw Head & Shank:** Measure your existing wall screws and update `screw_head_d` and `screw_shaft_d` (or switch to `Kent_10in_3_8_v2_1_Slotted_MaxStrength` with flat metal washers for maximum Z-axis safety margin).
+1. **Print the 10-Minute Fit-Test Ring First:** Open `kent_ro_bracket.scad` in OpenSCAD, select preset **`Quick_10Min_Fit_Test_Ring_v2_2`**, press `F6` → Export STL, and print (~12 g PETG). Verify the 4 tapered ribs slide smoothly through the open-bottom slots and the `114.6 mm` collar seats cleanly.
+2. **Verify Wall Screw Head & Shank:** Measure your existing wall screws and update `screw_head_d` and `screw_shaft_d` (or switch to `Kent_10in_3_8_v2_2_Slotted_MaxStrength` with flat metal washers for maximum Z-axis safety margin).
 3. **Export Final STL via OpenSCAD:** Select your final preset, confirm `print_upside_down = true` and `show_a1_mini_bed = false`, press **`F6` (Render)** → **Export as STL**, and slice in Bambu Studio.
 4. **Maintenance Rule:** Because the 4 slots lock the lower bowl against rotation, always **lift the assembly off the wall keyholes before applying a spanner wrench** to change the sediment candle.
+
+---
+
+## Changelog — v2.2 Solid/Manifold Rendering Fix
+
+- **OpenSCAD (`kent_ro_bracket.scad`):** Replaced `mirror([0, 0, 1])` (negative determinant) with `rotate([0, 180, 0])` (`+1` determinant); replaced 3 coplanar bore cylinders with a single `rotate_extrude()` stepped cutter; replaced boolean concave fillet (zero-thickness tangent knife-edge) with a direct CCW 2D-extruded polygon embedded `1.0 mm` into backplate and neck; added `convexity = 10` on all extrusions and staggered keyhole cut bounds so `F5` OpenCSG preview and `F6` CGAL render 100% solid.
+- **Browser Inspector (`index.html`):** Closed all radial side walls at the 4 female through-notches, upgraded side gussets to 6-sided solid 3D prisms, and fixed preview `.STL` upside-down rotation winding so normals never invert.
