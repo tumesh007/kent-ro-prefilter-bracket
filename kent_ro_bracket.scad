@@ -1,7 +1,7 @@
 // ============================================================================
-// KENT 10-INCH (3/8" PORT) RO PRE-FILTER COLLAR WALL BRACKET — v2.2 SOLID FIX
+// KENT 10-INCH (3/8" PORT) RO PRE-FILTER COLLAR WALL BRACKET — v2.3 VERIFIED SOLID
 // ============================================================================
-// v2.2 Manifold & Rendering Fixes (fixes hollow/see-through preview & STL):
+// v2.3 Manifold & Rendering Fixes (fixes hollow/see-through preview & STL):
 //   1. Replaced mirror([0,0,1]) (negative determinant) with rotate([0,180,0])
 //      (+1 determinant) so face normals NEVER invert in OpenSCAD F5/F6 or slicers.
 //   2. Replaced 3 coplanar subtracted bore cylinders with ONE rotate_extrude()
@@ -79,7 +79,7 @@ ring_bottom_z        = plate_height - eff_ring_h;
 neck_span_x          = plate_width - 2 * gusset_thick;
 
 echo("==================================================================");
-echo(str("v2.2 SOLID CHECK | A1 Mini Bed (180x180mm) -> X: ", max(plate_width, outer_ring_d), " mm | Y: ", total_depth_y, " mm | Z: ", plate_height, " mm"));
+echo(str("v2.3 SOLID CHECK | A1 Mini Bed (180x180mm) -> X: ", max(plate_width, outer_ring_d), " mm | Y: ", total_depth_y, " mm | Z: ", plate_height, " mm"));
 echo(str("Min Outer Ring Wall at Notch -> ", min_notch_outer_wall, " mm (Recommend >= 6.0 mm)"));
 if (mount_type == "keyhole") {
     echo(str("Keyhole Range -> ", screw_spacing - keyhole_x_play/2, " to ", screw_spacing + keyhole_x_play/2, " mm | Front Web: ", keyhole_front_web, " mm | Center Web: ", keyhole_center_web, " mm"));

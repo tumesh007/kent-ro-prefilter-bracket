@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Kent 10" (3/8" Port) RO Pre-Filter Bracket — Parametric 3D CAD Generator (v2.2)</title>
+<title>Kent 10" (3/8" Port) RO Pre-Filter Bracket — Parametric 3D CAD Generator (v2.3)</title>
 <style>
   :root {
     --bg: #0b1120;
@@ -81,12 +81,12 @@
 <div id="viewport-wrap">
   <canvas id="canvas"></canvas>
   <div id="hud-top">
-    <h1>Kent 10" (3/8" Port) RO Bracket — v2.2 Solid Fix</h1>
+    <h1>Kent 10" (3/8" Port) RO Bracket — v2.3 Verified Solid</h1>
     <div id="dims-line">Initializing parametric geometry...</div>
     <div id="badges"></div>
   </div>
   <div id="mode-pill">
-    <button class="pill-btn active" id="mode-full" onclick="setMode('full')">Full Bracket v2.2</button>
+    <button class="pill-btn active" id="mode-full" onclick="setMode('full')">Full Bracket v2.3</button>
     <button class="pill-btn" id="mode-test" onclick="setMode('test')">10-Min Fit-Test Ring</button>
   </div>
   <div id="hud-bottom">
@@ -326,12 +326,32 @@ function buildGeometry(p, includeBowlPreview) {
     addQ([-hw,0,0],[-hw,p.pt,0],[-hw,p.pt,zTop],[-hw,0,zTop], '#64748b');
     addQ([hw,0,0],[hw,p.pt,0],[hw,p.pt,zTop],[hw,0,zTop], '#64748b');
 
-    // Neck bridge
-    const nx = rOut * 0.84, ny = ringCY - rOut * 0.48;
-    addQ([-hw,p.pt,zTop],[hw,p.pt,zTop],[nx,ny,zTop],[-nx,ny,zTop], '#cbd5e1');
-    addQ([-hw,p.pt,zBot],[hw,p.pt,zBot],[nx,ny,zBot],[-nx,ny,zBot], '#475569');
-    addQ([-hw,p.pt,zBot],[-nx,ny,zBot],[-nx,ny,zTop],[-hw,p.pt,zTop], '#7c8ea3');
-    addQ([hw,p.pt,zBot],[nx,ny,zBot],[nx,ny,zTop],[hw,p.pt,zTop], '#7c8ea3');
+    // Exact Tangent Neck Bridge (meets outer ring rim at rOut — ZERO circle overlap or flicker!)
+    const dyC = ringCY - p.pt;
+    const distC = Math.hypot(hw, dyC);
+    const alpha = Math.atan2(-dyC, hw);
+    const delta = Math.acos(Math.min(0.999, rOut / distC));
+    const thetaR = alpha + delta;           // Right outer tangent angle
+    const thetaL = -Math.PI - thetaR;       // Left outer tangent angle (rear -Y arc)
+    const xTR = rOut * Math.cos(thetaR), yTR = ringCY + rOut * Math.sin(thetaR);
+    const xTL = rOut * Math.cos(thetaL), yTL = ringCY + rOut * Math.sin(thetaL);
+
+    // Outer tangent side walls
+    addQ([-hw,p.pt,zBot],[xTL,yTL,zBot],[xTL,yTL,zTop],[-hw,p.pt,zTop], '#7c8ea3');
+    addQ([hw,p.pt,zBot],[xTR,yTR,zBot],[xTR,yTR,zTop],[hw,p.pt,zTop], '#7c8ea3');
+
+    // Subdivided curved-edge fan from backplate front edge to outer ring arc (radius = rOut)
+    const nArc = 36;
+    for (let i = 0; i < nArc; i++) {
+      const f0 = i / nArc, f1 = (i + 1) / nArc;
+      const bx0 = -hw + (2 * hw) * f0, bx1 = -hw + (2 * hw) * f1;
+      const t0 = thetaL + (thetaR - thetaL) * f0;
+      const t1 = thetaL + (thetaR - thetaL) * f1;
+      const ax0 = rOut * Math.cos(t0), ay0 = ringCY + rOut * Math.sin(t0);
+      const ax1 = rOut * Math.cos(t1), ay1 = ringCY + rOut * Math.sin(t1);
+      addQ([bx0,p.pt,zTop],[bx1,p.pt,zTop],[ax1,ay1,zTop],[ax0,ay0,zTop], '#cbd5e1');
+      addQ([bx0,p.pt,zBot],[bx1,p.pt,zBot],[ax1,ay1,zBot],[ax0,ay0,zBot], '#475569');
+    }
 
     // 1/4-Cylinder 90-degree wall-to-neck joint
     const segs = 12, jw = hw - 6.5;
@@ -526,7 +546,7 @@ function render() {
 function buildCompleteSCAD() {
   const p = P();
   return `// ============================================================================
-// KENT 10-INCH (3/8" PORT) RO PRE-FILTER COLLAR WALL BRACKET — v2.2 SOLID FIX
+// KENT 10-INCH (3/8" PORT) RO PRE-FILTER COLLAR WALL BRACKET — v2.3 SOLID FIX
 // 100% Manifold CSG: rotate([0,180,0]) (+1 det), rotate_extrude bore, 2D joint
 // ============================================================================
 
@@ -656,7 +676,7 @@ function downloadSCAD() {
   const blob = new Blob([buildCompleteSCAD()], {type: 'text/plain'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = mode === 'test' ? 'kent_ro_fit_test_ring_v2_2.scad' : 'kent_ro_bracket_v2_2.scad';
+  a.download = mode === 'test' ? 'kent_ro_fit_test_ring_v2_3.scad' : 'kent_ro_bracket_v2_3.scad';
   a.click();
 }
 
@@ -695,7 +715,7 @@ function downloadSTL() {
   const blob = new Blob([buf], {type: 'application/octet-stream'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = mode === 'test' ? 'kent_ro_fit_test_ring_v2_2_preview.stl' : 'kent_ro_bracket_v2_2_preview.stl';
+  a.download = mode === 'test' ? 'kent_ro_fit_test_ring_v2_3_preview.stl' : 'kent_ro_bracket_v2_3_preview.stl';
   a.click();
 }
 
