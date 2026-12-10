@@ -1,42 +1,53 @@
 // ============================================================================
-// KENT 10-INCH (3/8" PORT) RO PRE-FILTER COLLAR WALL BRACKET — v2.4 CALIBRATED & SAFE KEYHOLE
+// KENT 10-INCH (3/8" PORT) RO PRE-FILTER COLLAR WALL BRACKET — v2.5 FIT-VERIFIED
 // ============================================================================
-// v2.4 Manifold & Rendering Fixes (fixes hollow/see-through preview & STL):
-//   1. Replaced mirror([0,0,1]) (negative determinant) with rotate([0,180,0])
-//      (+1 determinant) so face normals NEVER invert in OpenSCAD F5/F6 or slicers.
-//   2. Replaced 3 coplanar subtracted bore cylinders with ONE rotate_extrude()
-//      stepped-bore solid — zero internal coplanar rings or Z-fighting.
-//   3. Replaced boolean concave fillet (zero-thickness tangent edge) with a
-//      direct CCW 2D polygon extrusion embedded 1.0 mm into backplate & neck.
-//   4. Added convexity = 10 on all extrusions + staggered Y bounds on keyhole
-//      cuts so OpenSCAD F5 OpenCSG preview renders 100% solid.
-//   5. Built side gussets as solid 2D-extruded prisms embedded 1.0 mm into walls.
-//
-// Calibrated Dimensions (Kent 10" 3/8" port):
-//   Body OD = 92.0 mm | Collar Funnel = 108-114.6 mm | Slots = 7.0 x 8.5 mm (4x @ 45 deg)
-//   Wall Screws = 38.0 mm spacing | 8.0 mm screw heads -> 9.2 mm entry / 5.1 mm safe slot
-//   A1 Mini Bed Footprint = 133.0 x 171.0 x 66.0 mm (FITS 180x180 mm straight)
+// Physical Fit-Test Verified Dimensions:
+//   - Smooth Bowl Body OD: 98.0 mm (99.4 mm inner guide bore)
+//   - Topmost Collar OD:   114.6 mm (116.0 mm upper pocket; 8.3 mm 45-deg bevel)
+//   - 4x Two-Level Stepped T-Notches (@ 45 deg, 100% open top-to-bottom):
+//       * Level 1 (Root step): 13.4 mm wide x 2.0 mm radial depth (clears 12 mm x 1-1.5 mm step)
+//       * Level 2 (Main rib):   7.0 mm wide x 8.5 mm total radial depth (clears 5.6 mm main rib)
+//   - Wall Keyholes:       38.0 mm spacing (fit-verified), 9.2 mm entry / 5.1 mm catch slot
+//   - A1 Mini Bed Size:    133.0 x 171.0 x 66.0 mm (fits 180x180 mm straight, 0 supports)
 // ============================================================================
 
-/* [1. CALIBRATED KENT HOUSING DIMENSIONS (mm)] */
+/* [1. FIT-VERIFIED KENT HOUSING DIMENSIONS (mm)] */
+// Wide upper collar/lip OD where bowl meets cap (measured 114.6 mm)
 bowl_collar_od      = 114.6;  // [108:0.2:126]
-bowl_body_od        = 92.0;   // [90:0.2:110]
+// Smooth cylindrical bowl OD just below the 4 ribs (fit-test verified 98.0 mm)
+bowl_body_od        = 98.0;   // [90:0.2:110]
+// Diametral print clearance added to bores (1.4 mm = 0.7 mm radial play for PETG)
 fit_clearance       = 1.4;    // [0.6:0.1:2.5]
 
-/* [2. 4x FULL-HEIGHT FEMALE THROUGH-NOTCHES (Open Bottom)] */
-notch_width         = 7.0;    // [5.5:0.1:16.0]
-notch_depth         = 8.5;    // [3.0:0.1:12.0]
+/* [2. 4x TWO-LEVEL STEPPED T-NOTCHES (Open Bottom!)] */
+// Level 1 wide root slot width (12.0 mm measured root step + 1.4 mm play = 13.4 mm)
+notch_wide_width    = 13.4;   // [8.0:0.2:20.0]
+// Level 1 wide root radial depth outward from inner_body_d (clears 1-1.5 mm step)
+notch_wide_depth    = 2.0;    // [0.5:0.1:5.0]
+// Level 2 main rib slot width (5.6 mm measured rib + 1.4 mm play = 7.0 mm — fit-verified!)
+notch_narrow_width  = 7.0;    // [5.5:0.1:16.0]
+// Level 2 total radial depth outward from inner_body_d (clears 7-8 mm max rib depth)
+notch_total_depth   = 8.5;    // [3.0:0.1:12.0]
+// 45 deg preserves maximum wall at rear neck & under 3/8" side ports; 0 = cardinal
 notch_start_angle   = 45.0;   // [0, 45]
 
-/* [3. WALL SCREWS & 38-40 mm TOLERANT KEYHOLE ("EYELET") SLOTS] */
+/* [3. WALL SCREWS & 38 mm FIT-VERIFIED KEYHOLE ("EYELET") SLOTS] */
+// "keyhole" = drop-on eyelet w/ rear pocket | "slotted" = horizontal washer slots (max Z-strength)
 mount_type          = "keyhole"; // [keyhole, slotted]
+// Center-to-center wall screw spacing (fit-test verified 38.0 mm)
 screw_spacing       = 38.0;   // [30:0.5:120]
-keyhole_x_play      = 0.6;    // [0:0.5:8.0]
+// Horizontal tolerance inside each keyhole (0.6 mm keeps upper slot at 5.1 mm safe catch!)
+keyhole_x_play      = 0.6;    // [0:0.2:4.0]
+// Screw shank slot diameter (4.5 mm + 0.6 mm play = 5.1 mm upper slot)
 screw_shaft_d       = 4.5;    // [3.0:0.1:8.0]
-screw_head_d        = 9.2;   // [6.0:0.1:16.0]
+// Keyhole entry hole diameter (8.0 mm measured head + 1.2 mm entry play = 9.2 mm)
+screw_head_d        = 9.2;    // [6.0:0.1:16.0]
+// Depth of rear screw-head pocket inside wall plate (keep <= plate_thick - 6.0)
 keyhole_pocket_d    = 3.5;    // [2.0:0.2:6.0]
+// Vertical push-down lock travel
 keyhole_drop        = 10.0;   // [6.0:0.5:16.0]
-slot_travel_x       = 6.0;    // [0:0.5:12.0]
+// Horizontal adjustment travel if mount_type == "slotted"
+slot_travel_x       = 5.0;    // [0:0.5:12.0]
 
 /* [4. 1/4-CYLINDER 90-DEGREE WALL JOINT & STANDOFF] */
 joint_style         = "concave"; // [concave, convex]
@@ -51,21 +62,24 @@ ring_wall_thick     = 8.5;    // [6.5:0.5:12.0]
 ring_height         = 26.0;   // [20.0:1.0:36.0]
 collar_seat_depth   = 7.5;    // [5.0:0.5:12.0]
 
-/* [6. WORKFLOW, FAST FIT GAUGE, PRINT ORIENTATION & A1 MINI CHECK] */
-test_fit_ring_only  = false;
-test_mode           = "wafer_12min"; // [wafer_12min, funnel_20min]
+/* [6. WORKFLOW, FAST GAUGE, PRINT ORIENTATION & A1 MINI CHECK] */
+// "full" = final wall bracket | "wafer_12min" = 4mm slim gauge | "funnel_20min" = 15.8mm funnel
+build_mode          = "full"; // [full, wafer_12min, funnel_20min]
+// Include nested 38 mm screw keyhole gauge inside empty center when in test modes
 include_screw_gauge = true;
+// Flip upside-down (+1 det rotation) so top sits flat on PEI plate (0 supports!)
 print_upside_down   = true;
+// Preview Bambu Lab A1 Mini 180x180mm plate (set FALSE before exporting STL!)
 show_a1_mini_bed    = false;
 
 /* [Hidden] */
 $fn = 128;
 
-// ---------------- Derived Geometry ----------------
+// ---------------- Derived Geometry & Engineering Checks ----------------
 inner_collar_d = bowl_collar_od + fit_clearance;
 inner_body_d   = bowl_body_od + fit_clearance;
 outer_ring_d   = inner_collar_d + 2 * ring_wall_thick;
-chamfer_h      = max(0.5, (inner_collar_d - inner_body_d) / 2.0);
+chamfer_h      = max(0.5, (inner_collar_d - inner_body_d) / 2.0); // 8.3 mm (45-deg self-supporting)
 
 min_ring_h     = collar_seat_depth + chamfer_h + 4.0;
 eff_ring_h     = max(ring_height, min_ring_h);
@@ -74,24 +88,28 @@ ring_center_y  = plate_thick + wall_clearance + outer_ring_d / 2.0;
 total_depth_y  = plate_thick + wall_clearance + outer_ring_d;
 plate_width    = max(outer_ring_d * 0.88, screw_spacing + keyhole_x_play + screw_head_d + 28.0);
 
-min_notch_outer_wall = (outer_ring_d / 2.0) - (inner_body_d / 2.0 + notch_depth);
+r_bot          = inner_body_d / 2.0;
+r_top          = inner_collar_d / 2.0;
+r_out          = outer_ring_d / 2.0;
+r_corner_narr  = sqrt(pow(r_bot + notch_total_depth, 2) + pow(notch_narrow_width / 2.0, 2));
+min_notch_outer_wall = r_out - r_corner_narr;
+
 keyhole_front_web    = plate_thick - keyhole_pocket_d;
 keyhole_center_web   = screw_spacing - keyhole_x_play - screw_head_d;
 ring_bottom_z        = plate_height - eff_ring_h;
 neck_span_x          = plate_width - 2 * gusset_thick;
 
 echo("==================================================================");
-echo(str("v2.4 SOLID CHECK | A1 Mini Bed (180x180mm) -> X: ", max(plate_width, outer_ring_d), " mm | Y: ", total_depth_y, " mm | Z: ", plate_height, " mm"));
-echo(str("Min Outer Ring Wall at Notch -> ", min_notch_outer_wall, " mm (Recommend >= 6.0 mm)"));
+echo(str("v2.5 FIT-VERIFIED | Mode: ", build_mode, " | A1 Mini Bed (180x180mm) -> X: ", max(plate_width, outer_ring_d), " mm | Y: ", total_depth_y, " mm | Z: ", plate_height, " mm"));
+echo(str("Bores -> Body: ", inner_body_d, " mm | Collar: ", inner_collar_d, " mm | 45-deg Chamfer: ", chamfer_h, " mm"));
+echo(str("2-Level T-Notch -> Step 1: ", notch_wide_width, "x", notch_wide_depth, " mm | Step 2: ", notch_narrow_width, "x", notch_total_depth, " mm | Min Outer Wall: ", min_notch_outer_wall, " mm"));
 if (mount_type == "keyhole") {
-    echo(str("Keyhole Upper Slot Width -> ", screw_shaft_d + keyhole_x_play, " mm (MUST be <= screw head OD - 2.5 mm to prevent pull-through!)"));
-    echo(str("Keyhole Range -> ", screw_spacing - keyhole_x_play/2, " to ", screw_spacing + keyhole_x_play/2, " mm | Front Web: ", keyhole_front_web, " mm | Center Web: ", keyhole_center_web, " mm"));
+    echo(str("Keyhole Upper Slot Width -> ", screw_shaft_d + keyhole_x_play, " mm | Front Web: ", keyhole_front_web, " mm | Center Web: ", keyhole_center_web, " mm"));
 }
 echo("==================================================================");
 
 // ---------------- 100% Manifold Helper Modules ----------------
 
-// Horizontal bore along Y with 45-deg teardrop pointing -Z (upright) -> +Z (upside-down)
 module teardrop_y(d, h) {
     r = d / 2.0;
     rotate([-90, 0, 0])
@@ -106,22 +124,50 @@ module teardrop_y(d, h) {
             }
 }
 
-// Single-piece revolved stepped bore (ZERO coplanar subtraction artifacts!)
-module stepped_bore_cutter(r_bot, r_top, z_bot, z_top, seat_d, cham_h) {
+module stepped_bore_cutter(rb, rt, z_bot, z_top, seat_d, cham_h) {
     z_seat = z_top - seat_d;
     z_cham = z_seat - cham_h;
     rotate_extrude(convexity = 10)
         polygon([
-            [0,     z_bot - 1.5],
-            [r_bot, z_bot - 1.5],
-            [r_bot, z_cham],
-            [r_top, z_seat],
-            [r_top, z_top + 1.5],
-            [0,     z_top + 1.5]
+            [0,  z_bot - 1.5],
+            [rb, z_bot - 1.5],
+            [rb, z_cham],
+            [rt, z_seat],
+            [rt, z_top + 1.5],
+            [0,  z_top + 1.5]
         ]);
 }
 
-// Direct CCW 2D-extruded 1/4-cylinder joint (ZERO tangent knife-edge, embedded 1.0 mm)
+// Single-piece CCW polygon cutter for each Two-Level Stepped T-Notch (full height!)
+module two_level_t_notches(z_bot, z_top) {
+    h_cut = (z_top - z_bot) + 4.0;
+    hw1   = notch_wide_width / 2.0;
+    hw2   = notch_narrow_width / 2.0;
+    x0    = r_bot - 2.0;
+    x1    = r_bot + notch_wide_depth;
+    x2    = r_bot + max(notch_total_depth, notch_wide_depth + 0.5);
+
+    // CCW 2D T-slot polygon along +X radial axis
+    t_poly = [
+        [x0, -hw1],
+        [x1, -hw1],
+        [x1, -hw2],
+        [x2, -hw2],
+        [x2,  hw2],
+        [x1,  hw2],
+        [x1,  hw1],
+        [x0,  hw1]
+    ];
+
+    for (i = [0 : 3]) {
+        ang = notch_start_angle + i * 90.0;
+        rotate([0, 0, ang])
+            translate([0, 0, z_bot - 2.0])
+                linear_extrude(height = h_cut, convexity = 10)
+                    polygon(points = t_poly);
+    }
+}
+
 module quarter_cylinder_joint(width_x, r) {
     steps = 32;
     emb   = 1.0;
@@ -142,14 +188,12 @@ module quarter_cylinder_joint(width_x, r) {
           [plate_thick - emb, ring_bottom_z + emb] ]
     );
 
-    // rotate([90, 0, 90]) maps 2D (u, v) -> (+Y, +Z) and extrude height -> +X (det = +1)
     translate([-width_x / 2.0, 0, 0])
         rotate([90, 0, 90])
             linear_extrude(height = width_x, convexity = 10)
                 polygon(points = poly_pts);
 }
 
-// Direct CCW 2D-extruded solid side gusset prism (embedded 1.0 mm into backplate & neck)
 module side_gusset_prism(gx, thick) {
     emb   = 1.0;
     y_far = ring_center_y - outer_ring_d * 0.05;
@@ -166,20 +210,16 @@ module side_gusset_prism(gx, thick) {
                 polygon(points = poly_pts);
 }
 
-// Staggered-Y keyhole ("eyelet") cutter (zero coplanar subtraction faces!)
 module keyhole_cutout(sx) {
     z_entry = 12.0;
     z_lock  = z_entry + keyhole_drop;
     dx_list = (keyhole_x_play > 0.05) ? [-keyhole_x_play / 2.0, keyhole_x_play / 2.0] : [0];
 
-    // 1. Entry through-hole with 45-deg teardrop
     hull() {
         for (dx = dx_list)
             translate([sx + dx, -1.5, z_entry])
                 teardrop_y(d = screw_head_d, h = plate_thick + 3.0);
     }
-
-    // 2. Upper shank through-slot
     hull() {
         for (dx = dx_list) {
             translate([sx + dx, -1.0, z_entry])
@@ -190,8 +230,6 @@ module keyhole_cutout(sx) {
                     cylinder(d = screw_shaft_d, h = plate_thick + 2.0);
         }
     }
-
-    // 3. Rear recessed screw-head pocket (wall-facing side, Y = 0 .. keyhole_pocket_d)
     hull() {
         for (dx = dx_list) {
             translate([sx + dx, -0.5, z_entry])
@@ -203,7 +241,6 @@ module keyhole_cutout(sx) {
     }
 }
 
-// Horizontal slotted washer hole
 module slotted_cutout(sx) {
     z_slot = 15.0;
     hull() {
@@ -214,15 +251,13 @@ module slotted_cutout(sx) {
     }
 }
 
-// ---------------- Main Bracket Assembly (Upright, 100% Manifold) ----------------
+// ---------------- Main Full Bracket Assembly (Upright) ----------------
 module full_bracket_upright() {
     difference() {
         union() {
-            // 1. Lower backplate (embedded 2 mm into upper monolithic neck slab)
             translate([-plate_width / 2.0, 0, 0])
                 cube([plate_width, plate_thick, ring_bottom_z + 2.0]);
 
-            // 2. Single-extrusion monolithic top slab (backplate top + neck + closed ring)
             translate([0, 0, ring_bottom_z])
                 linear_extrude(height = eff_ring_h, convexity = 10)
                     hull() {
@@ -232,37 +267,19 @@ module full_bracket_upright() {
                             square([plate_width, plate_thick]);
                     }
 
-            // 3. Reinforced 1/4-cylinder 90-degree joint
             quarter_cylinder_joint(width_x = neck_span_x + 2.0, r = joint_radius);
 
-            // 4. Outer left & right solid gusset prisms
             for (side = [-1, 1]) {
                 gx = side * (plate_width / 2.0 - gusset_thick / 2.0);
                 side_gusset_prism(gx = gx, thick = gusset_thick);
             }
         }
 
-        // 5. Single-piece revolved stepped bore
-        translate([0, ring_center_y, 0])
-            stepped_bore_cutter(
-                r_bot  = inner_body_d / 2.0,
-                r_top  = inner_collar_d / 2.0,
-                z_bot  = ring_bottom_z,
-                z_top  = plate_height,
-                seat_d = collar_seat_depth,
-                cham_h = chamfer_h
-            );
-
-        // 6. FOUR FULL-HEIGHT FEMALE THROUGH-NOTCHES (100% open top-to-bottom)
-        for (i = [0 : 3]) {
-            ang = notch_start_angle + i * 90.0;
-            translate([0, ring_center_y, ring_bottom_z - 2.0])
-                rotate([0, 0, ang])
-                    translate([inner_body_d / 2.0 - 2.0, -notch_width / 2.0, 0])
-                        cube([notch_depth + 2.0, notch_width, eff_ring_h + 4.0]);
+        translate([0, ring_center_y, 0]) {
+            stepped_bore_cutter(r_bot, r_top, ring_bottom_z, plate_height, collar_seat_depth, chamfer_h);
+            two_level_t_notches(ring_bottom_z, plate_height);
         }
 
-        // 7. Wall Mounting Cutouts (38-40 mm Keyhole OR Slotted)
         for (side = [-1, 1]) {
             sx = side * (screw_spacing / 2.0);
             if (mount_type == "keyhole") {
@@ -274,115 +291,73 @@ module full_bracket_upright() {
     }
 }
 
-// ---------------- Fast Fit-Test Gauges & Nested Screw Gauge ----------------
-
-// 12-min flat wafer gauge: 4.0 mm tall, exact 5.0 mm solid outer wall past notch tips
-module wafer_12min() {
-    r_bot = inner_body_d / 2.0;
-    r_out = r_bot + notch_depth + 5.0; // 46.7 + 8.5 + 5.0 = 60.2 mm (120.4 mm OD)
-    wafer_h = 4.0;
+// ---------------- Fast Fit-Test Gauges ----------------
+module slim_wafer_12min() {
+    h = 4.0;
+    r_wafer_out = r_bot + notch_total_depth + 5.0;
     difference() {
-        cylinder(r = r_out, h = wafer_h);
-        translate([0, 0, -1.5])
-            cylinder(r = r_bot, h = wafer_h + 3.0);
-        for (i = [0 : 3]) {
-            ang = notch_start_angle + i * 90.0;
-            rotate([0, 0, ang])
-                translate([r_bot - 2.0, -notch_width / 2.0, -1.5])
-                    cube([notch_depth + 2.0, notch_width, wafer_h + 3.0]);
-        }
+        cylinder(r = r_wafer_out, h = h);
+        translate([0, 0, -1.0])
+            cylinder(r = r_bot, h = h + 2.0);
+        two_level_t_notches(0, h);
     }
 }
 
-// 20-min contoured slim-wall funnel: 15.8 mm tall (2.5 seat + 11.3 chamfer + 2.0 guide)
-module funnel_20min() {
-    r_bot     = inner_body_d / 2.0;
-    r_top     = inner_collar_d / 2.0;
-    r_slot    = r_bot + notch_depth;
-    r_out_bot = r_slot + 3.0;
-    r_out_top = max(r_top + 5.0, r_out_bot);
-    guide_h   = 2.0;
-    seat_h    = 2.5;
-    funnel_h  = guide_h + chamfer_h + seat_h; // 2.0 + 11.3 + 2.5 = 15.8 mm
+module slim_funnel_20min() {
+    h_seat  = 2.5;
+    h_guide = 2.0;
+    h_tot   = h_seat + chamfer_h + h_guide;
+    r_out_b = r_bot + notch_total_depth + 3.5;
+    r_out_t = r_top + 5.0;
 
-    difference() {
-        rotate_extrude(convexity = 10)
-            polygon([
-                [r_bot,     0],
-                [r_out_bot, 0],
-                [r_out_bot, guide_h],
-                [r_out_top, guide_h + chamfer_h],
-                [r_out_top, funnel_h],
-                [r_top,     funnel_h],
-                [r_top,     guide_h + chamfer_h],
-                [r_bot,     guide_h]
-            ]);
-        for (i = [0 : 3]) {
-            ang = notch_start_angle + i * 90.0;
-            rotate([0, 0, ang])
-                translate([r_bot - 2.0, -notch_width / 2.0, -1.5])
-                    cube([notch_depth + 2.0, notch_width, funnel_h + 3.0]);
-        }
-    }
+    translate([0, 0, h_tot])
+        rotate([0, 180, 0])
+            difference() {
+                rotate_extrude(convexity = 10)
+                    polygon([
+                        [0,       0],
+                        [r_out_b, 0],
+                        [r_out_b, h_guide],
+                        [r_out_t, h_tot - h_seat],
+                        [r_out_t, h_tot],
+                        [0,       h_tot]
+                    ]);
+                stepped_bore_cutter(r_bot, r_top, 0, h_tot, h_seat, chamfer_h);
+                two_level_t_notches(0, h_tot);
+            }
 }
 
-// Nested 62.0 x 26.0 x 3.6 mm screw test plate centered inside the 93.4 mm bore (13.1 mm clearance)
 module nested_screw_gauge() {
-    plate_w = max(62.0, screw_spacing + keyhole_x_play + screw_head_d + 14.2);
-    plate_h = 26.0;
-    plate_t = 3.6;
-    y_entry = -keyhole_drop / 2.0 - 0.5;
-    y_lock  = y_entry + keyhole_drop;
+    w = screw_spacing + 24.0;
+    d = 26.0;
+    h = 3.6;
     dx_list = (keyhole_x_play > 0.05) ? [-keyhole_x_play / 2.0, keyhole_x_play / 2.0] : [0];
 
     difference() {
-        translate([-plate_w / 2.0, -plate_h / 2.0, 0])
-            cube([plate_w, plate_h, plate_t]);
-
+        translate([-w / 2.0, -d / 2.0, 0])
+            cube([w, d, h]);
         for (side = [-1, 1]) {
             sx = side * (screw_spacing / 2.0);
-            // 9.2 mm entry hole
-            hull() {
-                for (dx = dx_list)
-                    translate([sx + dx, y_entry, -1.0])
-                        cylinder(d = screw_head_d, h = plate_t + 2.0);
-            }
-            // 5.1 mm upper catch slot (4.5 mm shaft + 0.6 mm play) over 10.0 mm drop
-            hull() {
-                for (dx = dx_list) {
-                    translate([sx + dx, y_entry, -1.0])
-                        cylinder(d = screw_shaft_d, h = plate_t + 2.0);
-                    translate([sx + dx, y_lock, -1.0])
-                        cylinder(d = screw_shaft_d, h = plate_t + 2.0);
-                }
+            hull() for (dx = dx_list)
+                translate([sx + dx, -5.0, -1.0])
+                    cylinder(d = screw_head_d, h = h + 2.0);
+            hull() for (dx = dx_list) {
+                translate([sx + dx, -5.0, -1.0])
+                    cylinder(d = screw_shaft_d, h = h + 2.0);
+                translate([sx + dx, -5.0 + keyhole_drop, -1.0])
+                    cylinder(d = screw_shaft_d, h = h + 2.0);
             }
         }
     }
 }
 
-// ---------------- Final Render (+1 Determinant Rotation, ZERO Mirroring!) ----------------
-if (test_fit_ring_only) {
-    if (test_mode == "funnel_20min") {
-        funnel_h = 2.0 + chamfer_h + 2.5;
-        if (print_upside_down) {
-            translate([0, 0, funnel_h])
-                rotate([0, 180, 0])
-                    funnel_20min();
-        } else {
-            funnel_20min();
-        }
-    } else {
-        if (print_upside_down) {
-            translate([0, 0, 4.0])
-                rotate([0, 180, 0])
-                    wafer_12min();
-        } else {
-            wafer_12min();
-        }
-    }
-    if (include_screw_gauge) {
-        nested_screw_gauge();
-    }
+// ---------------- Final Render Selection ----------------
+if (build_mode == "wafer_12min") {
+    slim_wafer_12min();
+    if (include_screw_gauge) nested_screw_gauge();
+} else if (build_mode == "funnel_20min") {
+    slim_funnel_20min();
+    if (include_screw_gauge) nested_screw_gauge();
 } else if (print_upside_down) {
     translate([0, 0, plate_height])
         rotate([0, 180, 0])
