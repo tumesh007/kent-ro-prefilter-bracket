@@ -1,5 +1,5 @@
 // ============================================================================
-// KENT 10-INCH (3/8" PORT) RO PRE-FILTER COLLAR WALL BRACKET — v2.5 FIT-VERIFIED
+// KENT 10-INCH (3/8" PORT) RO PRE-FILTER COLLAR WALL BRACKET — v2.6 COMPACT & HARDWARE-VERIFIED
 // ============================================================================
 // Physical Fit-Test Verified Dimensions:
 //   - Smooth Bowl Body OD: 98.0 mm (99.4 mm inner guide bore)
@@ -8,7 +8,7 @@
 //       * Level 1 (Root step): 13.4 mm wide x 2.0 mm radial depth (clears 12 mm x 1-1.5 mm step)
 //       * Level 2 (Main rib):   7.0 mm wide x 8.5 mm total radial depth (clears 5.6 mm main rib)
 //   - Wall Keyholes:       38.0 mm spacing (fit-verified), 9.2 mm entry / 5.1 mm catch slot
-//   - A1 Mini Bed Size:    133.0 x 171.0 x 66.0 mm (fits 180x180 mm straight, 0 supports)
+//   - A1 Mini Bed Size:    133.0 x 155.0 x 62.5 mm (fits 180x180 mm straight, 0 supports)
 // ============================================================================
 
 /* [1. FIT-VERIFIED KENT HOUSING DIMENSIONS (mm)] */
@@ -52,15 +52,15 @@ slot_travel_x       = 5.0;    // [0:0.5:12.0]
 /* [4. 1/4-CYLINDER 90-DEGREE WALL JOINT & STANDOFF] */
 joint_style         = "concave"; // [concave, convex]
 joint_radius        = 16.0;   // [8.0:1.0:24.0]
-wall_clearance      = 28.0;   // [16.0:1.0:42.0]
+wall_clearance      = 12.0;   // [8.0:1.0:42.0]
 plate_thick         = 10.0;   // [7.0:0.5:14.0]
-plate_height        = 66.0;   // [50.0:1.0:85.0]
+plate_height        = 62.5;   // [50.0:1.0:85.0]
 gusset_thick        = 6.5;    // [4.0:0.5:10.0]
 
 /* [5. RING STRUCTURAL DIMENSIONS] */
 ring_wall_thick     = 8.5;    // [6.5:0.5:12.0]
-ring_height         = 26.0;   // [20.0:1.0:36.0]
-collar_seat_depth   = 7.5;    // [5.0:0.5:12.0]
+ring_height         = 22.5;   // [18.0:1.0:36.0]
+collar_seat_depth   = 4.0;    // [3.0:0.5:12.0]
 
 /* [6. WORKFLOW, FAST GAUGE, PRINT ORIENTATION & A1 MINI CHECK] */
 // "full" = final wall bracket | "wafer_12min" = 4mm slim gauge | "funnel_20min" = 15.8mm funnel
@@ -100,7 +100,7 @@ ring_bottom_z        = plate_height - eff_ring_h;
 neck_span_x          = plate_width - 2 * gusset_thick;
 
 echo("==================================================================");
-echo(str("v2.5 FIT-VERIFIED | Mode: ", build_mode, " | A1 Mini Bed (180x180mm) -> X: ", max(plate_width, outer_ring_d), " mm | Y: ", total_depth_y, " mm | Z: ", plate_height, " mm"));
+echo(str("v2.6 COMPACT & HARDWARE-VERIFIED | Mode: ", build_mode, " | A1 Mini Bed (180x180mm) -> X: ", max(plate_width, outer_ring_d), " mm | Y: ", total_depth_y, " mm | Z: ", plate_height, " mm"));
 echo(str("Bores -> Body: ", inner_body_d, " mm | Collar: ", inner_collar_d, " mm | 45-deg Chamfer: ", chamfer_h, " mm"));
 echo(str("2-Level T-Notch -> Step 1: ", notch_wide_width, "x", notch_wide_depth, " mm | Step 2: ", notch_narrow_width, "x", notch_total_depth, " mm | Min Outer Wall: ", min_notch_outer_wall, " mm"));
 if (mount_type == "keyhole") {

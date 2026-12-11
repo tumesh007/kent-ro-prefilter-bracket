@@ -1,7 +1,7 @@
 {
   "fileFormatVersion": "1",
   "parameterSets": {
-    "Kent_10in_3_8_v2_5_Keyhole_PETG": {
+    "Kent_10in_3_8_v2_6_Compact_Keyhole_PETG": {
       "bowl_collar_od": "114.6",
       "bowl_body_od": "98",
       "fit_clearance": "1.4",
@@ -19,19 +19,19 @@
       "keyhole_drop": "10",
       "joint_style": "concave",
       "joint_radius": "16",
-      "wall_clearance": "28",
+      "wall_clearance": "12",
       "plate_thick": "10",
-      "plate_height": "66",
+      "plate_height": "62.5",
       "gusset_thick": "6.5",
       "ring_wall_thick": "8.5",
-      "ring_height": "26",
-      "collar_seat_depth": "7.5",
+      "ring_height": "22.5",
+      "collar_seat_depth": "4",
       "build_mode": "full",
       "include_screw_gauge": "true",
       "print_upside_down": "true",
       "show_a1_mini_bed": "false"
     },
-    "Kent_10in_3_8_v2_5_Slotted_MaxStrength": {
+    "Kent_10in_3_8_v2_6_Compact_Slotted_MaxStrength": {
       "bowl_collar_od": "114.6",
       "bowl_body_od": "98",
       "fit_clearance": "1.4",
@@ -46,19 +46,19 @@
       "slot_travel_x": "5",
       "joint_style": "concave",
       "joint_radius": "18",
-      "wall_clearance": "28",
+      "wall_clearance": "12",
       "plate_thick": "9",
-      "plate_height": "66",
+      "plate_height": "62.5",
       "gusset_thick": "6.5",
       "ring_wall_thick": "8.5",
-      "ring_height": "26",
-      "collar_seat_depth": "7.5",
+      "ring_height": "22.5",
+      "collar_seat_depth": "4",
       "build_mode": "full",
       "include_screw_gauge": "true",
       "print_upside_down": "true",
       "show_a1_mini_bed": "false"
     },
-    "Quick_12Min_T_Notch_Wafer_v2_5": {
+    "Quick_12Min_T_Notch_Wafer_v2_6": {
       "bowl_collar_od": "114.6",
       "bowl_body_od": "98",
       "fit_clearance": "1.4",
